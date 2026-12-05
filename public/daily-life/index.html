@@ -5,8 +5,22 @@
 <title>Moved - Kids Planet School, Kullu</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://kidsplanetkullu.com/programs/">
+<script>
+// Old address. Send the visitor on, keeping where they came from so the visit is still counted
+// against its real source (Google, a WhatsApp link...) instead of looking like an internal click.
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.get("utm_source")) {
+    var r = "";
+    try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    q.set("utm_source", r && r.indexOf("kidsplanetkullu.com") < 0 ? r : "direct");
+    q.set("utm_medium", "old-link");
+    q.set("utm_content", "/daily-life/");
+  }
+  location.replace("/programs/?" + q.toString() + (location.hash || ""));
+})();
+</script>
 <meta http-equiv="refresh" content="0; url=/programs/">
-<script>location.replace("/programs/"+(location.hash?"":""));</script>
 </head>
 <body style="font-family:system-ui,sans-serif;padding:24px">
 <p>This page has moved to <a href="/programs/">kidsplanetkullu.com/programs/</a>.</p>

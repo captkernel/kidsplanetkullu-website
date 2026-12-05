@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kids Planet School, Kullu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kidsplanetkullu.com/admissions/">
+<script>
+// Short address printed as a QR on the pamphlet. Forwards to the real page with the tracking tags,
+// so the visit is counted against this piece. ?c=<where> adds a location (utm_content).
+(function () {
+  var d = {"utm_source": "pamphlet", "utm_medium": "print", "utm_campaign": "admissions-2027-28"};
+  var q = new URLSearchParams(location.search), o = new URLSearchParams();
+  for (var k in d) o.set(k, q.get(k) || d[k]);
+  var c = q.get("c") || q.get("utm_content");
+  if (c) o.set("utm_content", c);
+  location.replace("/admissions/?" + o.toString() + "#enquire");
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=/admissions/?utm_source=pamphlet&amp;utm_medium=print&amp;utm_campaign=admissions-2027-28#enquire">
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px">
+<p>Opening <a href="/admissions/?utm_source=pamphlet&amp;utm_medium=print&amp;utm_campaign=admissions-2027-28#enquire">kidsplanetkullu.com</a>.</p>
+</body>
+</html>
