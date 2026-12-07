@@ -26,7 +26,7 @@ import { HouseOrbits } from "@/components/HouseOrbits";
 import { SCHOOL } from "@/lib/constants";
 import { whatsappHref } from "@/lib/links";
 import { clean } from "@/lib/text";
-import { getSchoolJsonLd } from "@/lib/metadata";
+import { getSchoolJsonLd, jsonLdHtml } from "@/lib/metadata";
 
 import announcements from "@/content/announcements.json";
 
@@ -178,7 +178,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(getSchoolJsonLd()) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(getSchoolJsonLd()) }}
       />
       {/* ── 1 · HERO ─────────────────────────────────────────────────────────
           A real campus moment under a warm forest scrim, one signature star,

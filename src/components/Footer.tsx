@@ -9,6 +9,7 @@ const explore = [
   { href: "/programs", label: "Programs" },
   { href: "/admissions", label: "Admissions" },
   { href: "/admissions/apply", label: "Apply Online" },
+  { href: "/admissions/faq/", label: "Admissions FAQ" },
   { href: "/faculty", label: "Our Faculty" },
   { href: "/contact", label: "Contact" },
   { href: "/parent", label: "Parent Sign In" },
@@ -83,7 +84,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-canvas/80">
               <li className="flex gap-2.5">
                 <MapPin size={17} strokeWidth={1.75} className="mt-0.5 shrink-0 text-gold-soft" />
-                <span>Guru Behar, Dhalpur, Kullu, Himachal Pradesh 175101</span>
+                <span>Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101</span>
               </li>
               <li>
                 <a href={telHref} className="flex items-center gap-2.5 hover:text-gold-soft">
@@ -134,7 +135,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {SCHOOL.name}, Kullu. All rights reserved.
           </p>
-          <p>Guru Behar, Dhalpur, Kullu, Himachal Pradesh 175101</p>
+          <p>Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101</p>
         </div>
       </Container>
     </footer>

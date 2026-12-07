@@ -21,31 +21,18 @@ export const metadata: Metadata = pageMetadata({
     "Admissions open for 2027-28 at Kids Planet School, Dhalpur, Kullu. Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+. Walk in, or call 94180 23454.",
 });
 
-// Amounts in rupees, from the school's fee sheet for 2026-27 (K:\2026-27\04 Finance\Fee Structure),
-// confirmed by the Vice Principal on 23 Nov 2026. Tuition is billed per QUARTER, four times a year.
-// Leave FEES empty to show the "ask the office" text instead. Update here when 2027-28 is fixed.
-const FEES: { stage: string; admission: number; annual: number; quarter: number }[] = [
-  { stage: "Pre-Nursery to UKG", admission: 12000, annual: 14000, quarter: 6600 },
-  { stage: "Class 1 to 5", admission: 10000, annual: 14000, quarter: 7000 },
-  { stage: "Class 6 to 8", admission: 10000, annual: 14000, quarter: 8500 },
-];
-const FEES_SESSION = "2026-27";
-const FEE_NOTE =
-  "These are the fees for the current session. Registration is paid once, by new admissions only. Annual charges are paid in two halves and tuition in four instalments through the year. Any change for 2027-28 will be shown here.";
-const yearTotal = (f: { annual: number; quarter: number }) => f.annual + f.quarter * 4;
-const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
-
-// From 01-strategy/CLAIMS-SHEET.md (school policy).
-const AGES: [string, string][] = [
-  ["Pre-Nursery", "2 years and above (reopens with the 2027-28 session)"],
-  ["Nursery", "3 years completed"],
-  ["LKG", "4 years completed"],
-  ["UKG", "5 years completed"],
-  ["Class 1", "6 years completed"],
-];
-// Himachal Education Department letters of 24-12-2025, 12-03-2026 and 08-10-2026: the age for
-// Nursery to Class 1 is counted on 30 September of the admission year, in every school.
-const AGE_NOTE = "For Nursery to Class 1, the age is counted on 30 September 2027, as the Himachal Education Department requires. A child may join from the first day of the session if the birthday falls by then.";
+import {
+  FEES,
+  FEES_SESSION,
+  FEE_NOTE,
+  yearTotal,
+  inr,
+  AGES,
+  AGE_NOTE,
+  SESSION_START,
+  DOCUMENTS,
+  TRANSPORT,
+} from "@/lib/admissionsFacts";
 
 const STEPS = [
   {
@@ -78,7 +65,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "When does the 2027-28 session begin?",
-    a: "In February for Classes 1 to 8, and in March for the kindergarten classes, Pre-Nursery to UKG.",
+    a: SESSION_START,
   },
   {
     q: "What are the fees?",
@@ -97,11 +84,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Which documents will I need?",
-    a: "Your child's birth certificate and a recent photo, and the last report card or transfer certificate if your child has been to school before. A clear phone photo of each is fine.",
+    a: `${DOCUMENTS} A clear phone photo of each is fine.`,
   },
   {
     q: "Does the school have transport?",
-    a: "School vans run known, supervised routes across the Kullu town area. Ask the office whether a van covers your area.",
+    a: TRANSPORT,
   },
   {
     q: "What is the medium of teaching?",
@@ -236,6 +223,7 @@ export default function AdmissionsPage() {
           {/* min-w-0: let the fee table scroll inside its card instead of widening the page on phones. */}
           <FadeIn className="min-w-0">
             <Card className="h-full p-8">
+              <div id="fees" className="scroll-mt-28" />
               <Eyebrow>Fees</Eyebrow>
               <h3 className="mt-3 font-display text-2xl md:text-3xl">
                 Fees, session {FEES_SESSION}
@@ -299,10 +287,7 @@ export default function AdmissionsPage() {
               <ul className="mt-5 space-y-2 leading-relaxed text-ink-soft">
                 <li>Admissions for {SCHOOL.admissionsYear} are open now, from Pre-Nursery to Class 8.</li>
                 <li>Walk in on any working day. No appointment needed.</li>
-                <li>
-                  The new session begins in February for Classes 1 to 8, and in
-                  March for the kindergarten classes, Pre-Nursery to UKG.
-                </li>
+                <li>{SESSION_START}</li>
                 <li>English medium.</li>
                 <li>
                   Still deciding?{" "}
@@ -358,7 +343,7 @@ export default function AdmissionsPage() {
               <div>
                 <dt className="font-semibold text-ink">Where we are</dt>
                 <dd className="text-ink-soft">
-                  Guru Behar, Dhalpur, Kullu, Himachal Pradesh 175101
+                  Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101
                 </dd>
               </div>
             </dl>
@@ -382,6 +367,12 @@ export default function AdmissionsPage() {
               Anything else? Call {SCHOOL.phoneDisplay} or message us on
               WhatsApp, and the office will help.
             </p>
+            <Link
+              href="/admissions/faq/"
+              className="mt-5 inline-block font-semibold text-primary underline underline-offset-4"
+            >
+              All admissions questions, answered
+            </Link>
           </div>
           <div className="divide-y divide-line border-y border-line">
             {FAQ.map((f) => (

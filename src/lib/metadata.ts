@@ -37,7 +37,9 @@ export function pageMetadata({
 // docs (see SEO_RESEARCH.md §2.4). Deliberately NOT included:
 //   - aggregateRating: self-serving / copied from JustDial = against Google's review policy
 //   - opening hours: Google Business Profile asks schools not to list hours
-//   - FAQPage / HowTo / BreadcrumbList: no rich result for a site like this
+//   - HowTo / BreadcrumbList: no rich result for a site like this
+// FAQPage lives on /admissions/faq/ only (getFaqJsonLd below), built from the same strings the
+// page shows, so markup and visible text cannot drift.
 export function getSchoolJsonLd() {
   return [
     {
@@ -49,9 +51,17 @@ export function getSchoolJsonLd() {
       description: SCHOOL.description,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/kp-logo.png`,
-      image: [`${SITE_URL}/og-image.png`],
+      image: [`${SITE_URL}/og-image.png`, `${SITE_URL}/images/campus/building-exterior.jpg`],
       telephone: SCHOOL.phone,
       email: SCHOOL.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "admissions",
+        telephone: SCHOOL.phone,
+        email: SCHOOL.email,
+        areaServed: "IN",
+        availableLanguage: "English",
+      },
       address: {
         "@type": "PostalAddress",
         streetAddress: "Gurubehar, Dhalpur",
@@ -67,7 +77,10 @@ export function getSchoolJsonLd() {
         longitude: 77.1097378,
       },
       hasMap: SCHOOL.mapUrl,
-      areaServed: { "@type": "City", name: "Kullu" },
+      areaServed: [
+        { "@type": "City", name: "Kullu" },
+        { "@type": "Place", name: "Kullu Valley" },
+      ],
       foundingDate: "2010",
       founder: { "@type": "Person", name: SCHOOL.founder },
       sameAs: [SCHOOL.social.facebook, SCHOOL.social.instagram, SCHOOL.justdial],
@@ -83,3 +96,22 @@ export function getSchoolJsonLd() {
     },
   ];
 }
+
+/** FAQPage markup for /admissions/faq/. `items` must be the exact question/answer strings the page renders. */
+export function getFaqJsonLd(items: { q: string; a: string }[], path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}${path}#faq`,
+    url: `${SITE_URL}${path}`,
+    about: { "@id": `${SITE_URL}/#school` },
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+/** JSON for a <script type="application/ld+json">, with "<" escaped so no string can close the tag. */
+export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");

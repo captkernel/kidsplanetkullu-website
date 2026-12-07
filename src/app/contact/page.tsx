@@ -23,7 +23,7 @@ const CONTACTS = [
   {
     icon: MapPin,
     label: "Visit us",
-    value: "Guru Behar, Dhalpur, Kullu, Himachal Pradesh 175101",
+    value: "Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101",
     href: SCHOOL.mapUrl,
     external: true,
   },
@@ -86,7 +86,7 @@ export default function ContactPage() {
             </h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink-soft">
               <p>
-                You will find us at Guru Behar in Dhalpur, on the same ground
+                You will find us at Gurubehar in Dhalpur, on the same ground
                 where the valley gathers for Kullu Dussehra each year. It is an
                 easy place for families across Kullu town to reach.
               </p>

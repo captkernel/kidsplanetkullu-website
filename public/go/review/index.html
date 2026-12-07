@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review Kids Planet School, Kullu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>
+// Short review-request link: kidsplanetkullu.com/go/review/  (send it to parents on WhatsApp,
+// print it as a QR). Written by hand, not by marketing/tracked-links-2026-12/build_kit.py.
+//
+// KARAN: paste the Google Business Profile "Ask for reviews" link between the quotes, e.g.
+//   var GOOGLE_REVIEW_URL = "https://g.page/r/XXXXXXXXXXXX/review";
+// (GBP > Home > "Ask for reviews" > copy link). Until then the page opens the school's own
+// Google Maps listing, where parents can tap "Reviews" > "Write a review".
+var GOOGLE_REVIEW_URL = "https://g.page/r/CVKWH_6tTYagEBM/review";
+var MAPS_FALLBACK = "https://maps.app.goo.gl/wPPZwpFfuFCcPHuB9"; // SCHOOL.mapUrl in src/lib/constants.ts
+
+(function () {
+  var dest = /^https:\/\//.test(GOOGLE_REVIEW_URL) ? GOOGLE_REVIEW_URL : MAPS_FALLBACK;
+  // The visit is counted as a page view of /go/review/ (the destination is Google, so it cannot
+  // carry our utm tags). Same rules as src/lib/track.ts: nothing from the school's own devices
+  // (?pulse_ignore=1), automated browsers, or localhost. Defaults follow the tracked-links scheme;
+  // ?utm_source=... or ?c=<spot> override them (e.g. /go/review/?utm_source=poster&utm_medium=print).
+  try {
+    var off = false;
+    try { off = localStorage.getItem("kp_pulse_ignore") === "1"; } catch (e) {}
+    if (navigator.webdriver && !/[?&]pulse/.test(location.search)) off = true;
+    if (location.hostname !== "kidsplanetkullu.com" && location.hostname !== "www.kidsplanetkullu.com") off = true;
+    if (!off) {
+      var q = new URLSearchParams(location.search);
+      var s = "nostore";
+      try {
+        s = sessionStorage.getItem("kp_s") || Math.random().toString(36).slice(2, 12);
+        sessionStorage.setItem("kp_s", s);
+      } catch (e) {}
+      var body = JSON.stringify({
+        t: "pv",
+        p: "/go/review/",
+        r: document.referrer || undefined,
+        us: q.get("utm_source") || "whatsapp",
+        um: q.get("utm_medium") || "messaging",
+        uc: q.get("utm_campaign") || "always-on",
+        ux: q.get("c") || q.get("utm_content") || "review-request",
+        ti: "Review request",
+        s: s
+      });
+      var url = "https://pulse.kidsplanetkullu.com/p";
+      var blob = new Blob([body], { type: "text/plain" });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(url, blob))) {
+        fetch(url, { method: "POST", body: body, keepalive: true, mode: "no-cors" }).catch(function () {});
+      }
+    }
+  } catch (e) {}
+  location.replace(dest);
+  window.__kpReviewDest = dest;
+})();
+</script>
+<meta http-equiv="refresh" content="1; url=https://maps.app.goo.gl/wPPZwpFfuFCcPHuB9">
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px;max-width:520px;margin:0 auto;line-height:1.5">
+<p>Opening Google so you can review Kids Planet School, Kullu.</p>
+<p><a id="go" href="https://maps.app.goo.gl/wPPZwpFfuFCcPHuB9">Tap here if nothing happens</a>.</p>
+<script>
+try { if (window.__kpReviewDest) document.getElementById("go").href = window.__kpReviewDest; } catch (e) {}
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { pageMetadata, getFaqJsonLd, jsonLdHtml } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
+import { Section } from "@/components/ui/Section";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import { SCHOOL } from "@/lib/constants";
+import { telHref, whatsappHref, mailHref } from "@/lib/links";
+import {
+  FEES,
+  FEES_SESSION,
+  yearTotal,
+  inr,
+  AGES,
+  AGE_NOTE,
+  SESSION_START,
+  DOCUMENTS,
+  TRANSPORT,
+} from "@/lib/admissionsFacts";
+
+const PATH = "/admissions/faq/";
+const ADDRESS = "Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101";
+
+export const metadata: Metadata = pageMetadata({
+  path: PATH,
+  title: `Admissions FAQ ${SCHOOL.admissionsYear}`,
+  description:
+    "Admission ages, classes, board, fees and how to apply at Kids Planet School, Dhalpur, Kullu. Short answers first. Walk in, or call 94180 23454.",
+});
+
+// Answer-first: `short` is the direct answer, `detail` the rest. The FAQPage JSON-LD uses
+// `${short} ${detail}`, which is exactly the text shown, so markup always matches the page.
+// FACTS RULE: every answer reuses a fact already on the site (admissionsFacts.ts, constants.ts,
+// the apply page). Unknown facts (2027-28 fees, last date) are not guessed.
+type Item = {
+  id: string;
+  q: string;
+  short: string;
+  detail: string;
+  links?: { href: string; label: string; external?: boolean }[];
+};
+
+const feeTotals = FEES.map((f) => `${inr(yearTotal(f))} for ${f.stage}`).join(", ");
+
+const ITEMS: Item[] = [
+  {
+    id: "classes",
+    q: "Which classes does Kids Planet School have?",
+    short: "Pre-Nursery to Class 8.",
+    detail:
+      "For the 2027-28 session the school takes children into Pre-Nursery, Nursery, LKG, UKG and Classes 1 to 8. Pre-Nursery reopens with the 2027-28 session.",
+    links: [{ href: "/programs/", label: "What each stage learns" }],
+  },
+  {
+    id: "age",
+    q: "What age should my child be for Nursery, LKG, UKG or Class 1?",
+    short:
+      "Nursery 3 years, LKG 4 years, UKG 5 years and Class 1 6 years, completed on or before 30 September 2027. Pre-Nursery takes children from 2 years.",
+    detail: `${AGE_NOTE} The rule applies to every school in Himachal Pradesh, private schools included.`,
+  },
+  {
+    id: "open",
+    q: "Are admissions open for 2027-28?",
+    short: "Yes. Admissions for 2027-28 are open now, from Pre-Nursery to Class 8.",
+    detail: "Apply online, call the office, or walk in on any working day.",
+    links: [{ href: "/admissions/apply/", label: "Apply online" }],
+  },
+  {
+    id: "session",
+    q: "When does the 2027-28 session begin?",
+    short: SESSION_START,
+    detail: "Admissions for the 2027-28 session are open now.",
+  },
+  {
+    id: "board",
+    q: "Which board and medium does the school follow?",
+    short: "English medium, with the Himachal Pradesh State Board (HPBOSE) curriculum.",
+    detail: "Teaching is in English from Pre-Nursery to Class 8. Classes 1 to 8 follow the HPBOSE curriculum.",
+  },
+  {
+    id: "fees",
+    q: "What are the fees?",
+    short:
+      FEES.length > 0
+        ? `Fees for 2027-28 are not announced yet. For the current session (${FEES_SESSION}) the total for the year is ${feeTotals}.`
+        : "Fees for 2027-28 are not announced yet.",
+    detail:
+      FEES.length > 0
+        ? `New admissions also pay a one-time registration of ${FEES.map((f) => `${inr(f.admission)} for ${f.stage}`).join(", ")}. Tuition is paid in four instalments through the year and annual charges in two halves. Any change for 2027-28 will be shown in the fees table on the admissions page.`
+        : "Call or visit and the office will walk you through the breakdown for your child's class.",
+    links: [{ href: "/admissions/#fees", label: "See the full fees table" }],
+  },
+  {
+    id: "apply-fee",
+    q: "Is there a fee to apply?",
+    short: "No. Applying online or at the office is free.",
+    detail: "The registration fee is paid once, only when your child joins.",
+  },
+  {
+    id: "apply-online",
+    q: "How do I apply online?",
+    short:
+      "Fill the application form at kidsplanetkullu.com/admissions/apply/. It takes about five minutes on a phone.",
+    detail:
+      "Keep ready your child's date of birth, your mobile number, and photos of the birth certificate and your child if handy. The office then calls you to fix a visit. Bring the original documents on the visit; the seat is confirmed at the school office. You can check an application later at kidsplanetkullu.com/admissions/status/.",
+    links: [
+      { href: "/admissions/apply/", label: "Apply online" },
+      { href: "/admissions/status/", label: "Check an application" },
+    ],
+  },
+  {
+    id: "walk-in",
+    q: "Can I visit the school without an appointment?",
+    short: "Yes. Walk in on any working day; no appointment is needed.",
+    detail: `Office hours: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}. If you prefer a fixed time, send the visit form on the admissions page and the office will confirm it.`,
+    links: [{ href: "/admissions/#visit", label: "Book a visit" }],
+  },
+  {
+    id: "documents",
+    q: "Which documents will I need?",
+    short: DOCUMENTS,
+    detail:
+      "A clear phone photo of each is enough to apply online. The school does not ask for Aadhaar, bank details or any fee online.",
+  },
+  {
+    id: "transport",
+    q: "Does the school have transport?",
+    short: "Yes, school vans.",
+    detail: TRANSPORT,
+  },
+  {
+    id: "class-size",
+    q: "How many children are there to each teacher?",
+    short: "About 13 children to every teacher.",
+    detail: "The school has 185 children and 14 teachers.",
+  },
+  {
+    id: "since",
+    q: "How long has the school been running?",
+    short: "Since 2010.",
+    detail: `Kids Planet School was established in 2010 by ${SCHOOL.founder} in Dhalpur, Kullu.`,
+    links: [{ href: "/about/", label: "About the school" }],
+  },
+  {
+    id: "where",
+    q: "Where is the school?",
+    short: `Kids Planet School, ${ADDRESS}.`,
+    detail: "The school is in Gurubehar, a locality of Dhalpur in Kullu town.",
+    links: [
+      { href: SCHOOL.mapUrl, label: "Open in Google Maps", external: true },
+      { href: "/contact/", label: "Directions" },
+    ],
+  },
+  {
+    id: "contact",
+    q: "How do I contact the admissions office?",
+    short: `Call ${SCHOOL.phoneDisplay}, or message the same number on WhatsApp.`,
+    detail: `Call during office hours; WhatsApp messages are welcome any time. You can also email ${SCHOOL.email}.`,
+    links: [
+      { href: telHref, label: `Call ${SCHOOL.phoneDisplay}`, external: true },
+      { href: whatsappHref("Hello, I have a question about admissions at Kids Planet."), label: "WhatsApp", external: true },
+      { href: mailHref, label: "Email", external: true },
+    ],
+  },
+];
+
+const FAQ_TEXT = ITEMS.map((i) => ({ q: i.q, a: `${i.short} ${i.detail}` }));
+
+const linkCls = "font-semibold text-primary underline underline-offset-4";
+
+export default function AdmissionsFaqPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(getFaqJsonLd(FAQ_TEXT, PATH)) }}
+      />
+      <PageHero
+        eyebrow={`Admissions ${SCHOOL.admissionsYear}`}
+        title={
+          <>
+            Admissions FAQ <span className="whitespace-nowrap">{SCHOOL.admissionsYear}:</span>{" "}
+            <em className="italic text-primary">short answers first.</em>
+          </>
+        }
+        intro="Kids Planet School in Dhalpur, Kullu is an English-medium school from Pre-Nursery to Class 8, open for 2027-28 admissions. Here is what parents ask most, each with the plain answer first."
+      >
+        <div className="flex flex-wrap gap-3">
+          <Button href="/admissions/apply/" size="lg">
+            Apply Online
+          </Button>
+          <Button href={telHref} external variant="secondary" size="lg">
+            Call {SCHOOL.phoneDisplay}
+          </Button>
+        </div>
+      </PageHero>
+
+      {/* At a glance: the facts AI assistants and hurried parents look for, as a table. */}
+      <Section tone="canvas" className="!py-14 md:!py-20">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <Card className="min-w-0 p-7 md:p-8">
+            <Eyebrow>At a glance</Eyebrow>
+            <table className="mt-5 w-full text-left text-sm">
+              <tbody>
+                {[
+                  ["Classes", "Pre-Nursery to Class 8"],
+                  ["Medium", "English"],
+                  ["Board", "HP State Board (HPBOSE) curriculum"],
+                  ["Admissions", `Open for ${SCHOOL.admissionsYear}`],
+                  ["Fee to apply", "None"],
+                  ["Walk-in", "Any working day, no appointment"],
+                  ["Phone / WhatsApp", SCHOOL.phoneDisplay],
+                  ["Address", ADDRESS],
+                ].map(([k, v]) => (
+                  <tr key={k} className="border-b border-line/60">
+                    <th scope="row" className="py-2.5 pr-4 align-top font-semibold text-ink">{k}</th>
+                    <td className="py-2.5 text-ink-soft">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+          <Card className="min-w-0 p-7 md:p-8">
+            <Eyebrow>Admission age</Eyebrow>
+            <table className="mt-5 w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-line text-ink-soft">
+                  <th className="py-2 pr-4 font-semibold">Class</th>
+                  <th className="py-2 font-semibold">Age</th>
+                </tr>
+              </thead>
+              <tbody>
+                {AGES.map(([cls, age]) => (
+                  <tr key={cls} className="border-b border-line/60">
+                    <td className="py-2.5 pr-4 font-medium text-ink">{cls}</td>
+                    <td className="py-2.5 text-ink-soft">{age}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">{AGE_NOTE}</p>
+          </Card>
+        </div>
+
+        <nav aria-label="Questions on this page" className="mt-10">
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {ITEMS.map((i) => (
+              <li key={i.id}>
+                <a
+                  href={`#${i.id}`}
+                  className="inline-block rounded-full border border-line bg-surface px-3.5 py-1.5 text-ink-soft transition-colors hover:border-primary hover:text-primary"
+                >
+                  {i.q}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Section>
+
+      <Section tone="surface" className="!pt-14 md:!pt-20">
+        <div className="mx-auto max-w-3xl divide-y divide-line border-y border-line">
+          {ITEMS.map((i) => (
+            <article key={i.id} id={i.id} className="scroll-mt-28 py-8">
+              <h2 className="font-display text-2xl md:text-3xl">{i.q}</h2>
+              <p className="mt-3 text-lg font-semibold leading-relaxed text-ink">{i.short}</p>
+              <p className="mt-2 leading-relaxed text-ink-soft">{i.detail}</p>
+              {i.links && (
+                <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                  {i.links.map((l) =>
+                    l.external ? (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        className={linkCls}
+                        {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link key={l.href} href={l.href} className={linkCls}>
+                        {l.label}
+                      </Link>
+                    )
+                  )}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <div className="mx-auto mt-12 max-w-3xl">
+          <p className="font-display text-2xl">Still have a question?</p>
+          <p className="mt-3 leading-relaxed text-ink-soft">
+            Call {SCHOOL.phoneDisplay} or message us on WhatsApp, and the office will help.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button href="/admissions/" size="md">
+              Admissions page
+            </Button>
+            <Button href={telHref} external variant="secondary" size="md">
+              Call {SCHOOL.phoneDisplay}
+            </Button>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

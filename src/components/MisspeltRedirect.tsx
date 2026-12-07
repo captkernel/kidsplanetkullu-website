@@ -10,7 +10,7 @@ const RULES: [RegExp, string][] = [
   [/^\/apply/i, "/admissions/apply/"],
   [/^\/(enquir|inquir|enquire)/i, "/admissions/#enquire"],
   [/^\/fee/i, "/admissions/"],
-  [/^\/faq/i, "/admissions/"],
+  [/^\/faq/i, "/admissions/faq/"],
   [/^\/(login|signin|sign-in|parents?-?login)/i, "/parent/"],
   [/^\/(classes|program|curriculum)/i, "/programs/"],
   [/^\/(teachers?|staff)/i, "/faculty/"],
