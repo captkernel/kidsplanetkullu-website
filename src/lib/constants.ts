@@ -18,7 +18,6 @@ export const SCHOOL = {
   phoneDisplay: "+91 94180 23454",
   email: "kidsplanetkullu@gmail.com",
   whatsapp: "919418023454",
-  board: "HP State Board (HPBOSE)",
   classes: "Pre-Nursery – Class 8",
   ageRange: "Ages 2–14",
   timings: {

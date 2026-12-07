@@ -76,9 +76,10 @@ const ITEMS: Item[] = [
   },
   {
     id: "medium",
-    q: "What is the medium of teaching?",
+    q: "What is the medium of instruction?",
     short: "English medium, from Pre-Nursery to Class 8.",
-    detail: "Every class is taught in English, with Spoken English timetabled for Classes 1 to 8.",
+    detail:
+      "Every class is taught in English. Hindi is taught as a subject, and Sanskrit is added from Class 6. Spoken English is timetabled for Classes 1 to 8.",
   },
   {
     id: "fees",

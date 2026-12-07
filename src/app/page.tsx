@@ -234,8 +234,8 @@ export default function HomePage() {
               className="mt-5 max-w-lg leading-relaxed text-canvas/85"
               style={{ fontSize: "clamp(1rem, 2vw, 1.15rem)" }}
             >
-              A Pre-Nursery to Class 8 school in Dhalpur, Kullu, rooted in the
-              valley since {SCHOOL.founded}.
+              An English-medium, Pre-Nursery to Class 8 school in Dhalpur, Kullu,
+              rooted in the valley since {SCHOOL.founded}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <MagneticButton href="/admissions#visit" size="lg">

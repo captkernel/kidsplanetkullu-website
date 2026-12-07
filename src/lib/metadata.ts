@@ -53,6 +53,9 @@ export function getSchoolJsonLd() {
       disambiguatingDescription:
         "English-medium school for Pre-Nursery to Class 8 in Gurubehar, Dhalpur, Kullu, Himachal Pradesh, India, founded in 2010.",
       slogan: SCHOOL.motto,
+      // Medium of instruction. knowsLanguage is valid on Organization (so on School/Preschool/ElementarySchool);
+      // inLanguage is not, so it is only set on the WebSite and FAQPage (CreativeWork) below.
+      knowsLanguage: { "@type": "Language", name: "English", alternateName: "en" },
       identifier: { "@type": "PropertyValue", propertyID: "UDISE", value: "02040201127" },
       numberOfEmployees: { "@type": "QuantitativeValue", value: 14, description: "teachers" },
       url: `${SITE_URL}/`,
@@ -98,6 +101,7 @@ export function getSchoolJsonLd() {
       name: "Kids Planet School",
       alternateName: "Kids Planet Kullu",
       url: `${SITE_URL}/`,
+      inLanguage: "en-IN",
       publisher: { "@id": `${SITE_URL}/#school` },
     },
   ];
@@ -110,6 +114,7 @@ export function getFaqJsonLd(items: { q: string; a: string }[], path: string) {
     "@type": "FAQPage",
     "@id": `${SITE_URL}${path}#faq`,
     url: `${SITE_URL}${path}`,
+    inLanguage: "en-IN",
     about: { "@id": `${SITE_URL}/#school` },
     mainEntity: items.map((f) => ({
       "@type": "Question",
