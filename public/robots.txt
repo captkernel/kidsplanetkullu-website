@@ -1,4 +1,23 @@
+# Kids Planet School, Kullu. Search engines and AI assistants are welcome to read this site.
 User-agent: *
+Allow: /
+Disallow: /marketing/
+
+# Named explicitly so there is no doubt: AI search and assistant crawlers may index every public page.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: bingbot
+User-agent: DuckDuckBot
+User-agent: meta-externalagent
 Allow: /
 Disallow: /marketing/
 

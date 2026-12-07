@@ -7,6 +7,7 @@ import { Container } from "./ui/Container";
 const explore = [
   { href: "/about", label: "About Us" },
   { href: "/programs", label: "Programs" },
+  { href: "/preschool/", label: "Pre-school" },
   { href: "/admissions", label: "Admissions" },
   { href: "/admissions/apply", label: "Apply Online" },
   { href: "/admissions/faq/", label: "Admissions FAQ" },
@@ -47,7 +48,7 @@ export function Footer() {
             </div>
             <p className="mt-4 text-sm leading-relaxed text-canvas/70">
               Established {SCHOOL.founded}. Pre-Nursery to Class 8, English medium.
-              Affiliated to the state board.
+              Gurubehar, Dhalpur, Kullu.
             </p>
             <p className="mt-4 flex gap-4 text-sm font-semibold text-gold-soft">
               <a href={SCHOOL.social.facebook} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">

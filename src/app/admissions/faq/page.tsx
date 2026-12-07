@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
   title: `Admissions FAQ ${SCHOOL.admissionsYear}`,
   description:
-    "Admission ages, classes, board, fees and how to apply at Kids Planet School, Dhalpur, Kullu. Short answers first. Walk in, or call 94180 23454.",
+    "Admission ages, classes, fees and how to apply at Kids Planet School, Dhalpur, Kullu. Short answers first. Walk in, or call 94180 23454.",
 });
 
 // Answer-first: `short` is the direct answer, `detail` the rest. The FAQPage JSON-LD uses
@@ -75,10 +75,10 @@ const ITEMS: Item[] = [
     detail: "Admissions for the 2027-28 session are open now.",
   },
   {
-    id: "board",
-    q: "Which board and medium does the school follow?",
-    short: "English medium, with the Himachal Pradesh State Board (HPBOSE) curriculum.",
-    detail: "Teaching is in English from Pre-Nursery to Class 8. Classes 1 to 8 follow the HPBOSE curriculum.",
+    id: "medium",
+    q: "What is the medium of teaching?",
+    short: "English medium, from Pre-Nursery to Class 8.",
+    detail: "Every class is taught in English, with Spoken English timetabled for Classes 1 to 8.",
   },
   {
     id: "fees",
@@ -208,7 +208,6 @@ export default function AdmissionsFaqPage() {
                 {[
                   ["Classes", "Pre-Nursery to Class 8"],
                   ["Medium", "English"],
-                  ["Board", "HP State Board (HPBOSE) curriculum"],
                   ["Admissions", `Open for ${SCHOOL.admissionsYear}`],
                   ["Fee to apply", "None"],
                   ["Walk-in", "Any working day, no appointment"],

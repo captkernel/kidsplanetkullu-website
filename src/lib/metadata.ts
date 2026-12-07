@@ -44,11 +44,17 @@ export function getSchoolJsonLd() {
   return [
     {
       "@context": "https://schema.org",
-      "@type": ["School", "LocalBusiness"],
+      "@type": ["School", "Preschool", "ElementarySchool", "LocalBusiness"],
       "@id": `${SITE_URL}/#school`,
       name: "Kids Planet School",
-      alternateName: ["Kids Planet", "Kids Planet Kullu"],
+      alternateName: ["Kids Planet", "Kids Planet Kullu", "Kids Planet School Kullu"],
       description: SCHOOL.description,
+      // AI assistants confuse us with unrelated "Kids Planet" nurseries elsewhere; say which one we are.
+      disambiguatingDescription:
+        "English-medium school for Pre-Nursery to Class 8 in Gurubehar, Dhalpur, Kullu, Himachal Pradesh, India, founded in 2010.",
+      slogan: SCHOOL.motto,
+      identifier: { "@type": "PropertyValue", propertyID: "UDISE", value: "02040201127" },
+      numberOfEmployees: { "@type": "QuantitativeValue", value: 14, description: "teachers" },
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/kp-logo.png`,
       image: [`${SITE_URL}/og-image.png`, `${SITE_URL}/images/campus/building-exterior.jpg`],
@@ -83,7 +89,7 @@ export function getSchoolJsonLd() {
       ],
       foundingDate: "2010",
       founder: { "@type": "Person", name: SCHOOL.founder },
-      sameAs: [SCHOOL.social.facebook, SCHOOL.social.instagram, SCHOOL.justdial],
+      sameAs: [SCHOOL.social.facebook, SCHOOL.social.instagram, SCHOOL.justdial, SCHOOL.mapUrl],
     },
     {
       "@context": "https://schema.org",
