@@ -91,6 +91,9 @@ const staff = rows.map((r) => {
   const subjects = (r.subjects || "").split("|").map(clean).filter(Boolean).sort();
   let photo = null;
   // Hand-picked override (website-v2/portraits/<slug>.jpg) wins over the portal photo.
+  // portraits/shanta.jpg (= STF-18) and portraits/soma-devi.jpg (= STF-17): the portal has these
+  // two photo-day headshots crossed (Shanta -> STF-17, Soma Devi -> STF-18); Karan said the faces
+  // were under the wrong names on 20 Dec 2026. Drop the overrides once the portal is corrected.
   const override = `portraits/${slug(name)}.jpg`;
   if (existsSync(override)) {
     const file = `${slug(name)}.jpg`;

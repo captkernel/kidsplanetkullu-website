@@ -10,11 +10,11 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { SCHOOL } from "@/lib/constants";
-import { telHref, whatsappHref, mailHref } from "@/lib/links";
+import { telHref, mailHref } from "@/lib/links";
+import { PhoneText } from "@/components/PhoneText";
 import {
   FEES,
   FEE_STATUS_SHORT,
-  FEE_NOTE,
   BOARD_LINE,
   BOARD_EXPANDED,
   BOARD_SHORT,
@@ -23,8 +23,7 @@ import {
   VISIT_SHORT,
   WINTER_BREAK,
   WINTER_DATES,
-  yearTotal,
-  inr,
+  FEE_PARTS_TEXT,
   AGES,
   AGE_NOTE,
   SESSION_START,
@@ -53,8 +52,6 @@ type Item = {
   detail: string;
   links?: { href: string; label: string; external?: boolean }[];
 };
-
-const feeTotals = FEES.map((f) => `${inr(yearTotal(f))} for ${f.stage}`).join(", ");
 
 const ITEMS: Item[] = [
   {
@@ -100,15 +97,24 @@ const ITEMS: Item[] = [
       "Every class is taught in English. Hindi is taught as a subject, and Sanskrit is added from Class 6. Spoken English is timetabled for Classes 1 to 8.",
   },
   {
+    // Parents search this in Hindi too ("स्कूल की टाइमिंग क्या है?").
+    id: "timings",
+    q: "What are the school timings?",
+    short: `In term time: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}. ${SCHOOL.timings.sunday}.`,
+    detail: WINTER_BREAK
+      ? `${WINTER_DATES} The office still answers calls and WhatsApp messages during the break.`
+      : "The office keeps the same hours, so call or visit during them.",
+  },
+  {
     id: "fees",
     q: "What are the fees?",
     short:
       FEES.length > 0
-        ? `${FEE_STATUS_SHORT} The yearly total (annual charge + 4 quarters) is ${feeTotals}.`
+        ? `${FEE_STATUS_SHORT} Fees are paid in separate parts: registration, the annual charge and tuition per quarter.`
         : FEE_STATUS_SHORT,
     detail:
       FEES.length > 0
-        ? `New admissions also pay a one-time registration of ${FEES.map((f) => `${inr(f.admission)} for ${f.stage}`).join(", ")}. ${FEE_NOTE} The full fee structure is on the fees page.`
+        ? `${FEE_PARTS_TEXT} Registration is paid once, by new admissions only. The full fee structure is on the fees page.`
         : "Call or visit and the office will walk you through the breakdown for your child's class.",
     links: [{ href: "/fees/", label: "See the full fee structure" }],
   },
@@ -137,7 +143,7 @@ const ITEMS: Item[] = [
       ? "Not during the winter break. Call or WhatsApp to arrange a visit; walk-ins resume when school reopens."
       : "Yes. Walk in on any working day; no appointment is needed.",
     detail: WINTER_BREAK
-      ? `${WINTER_DATES} Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay} at any time during the break. Office hours when school is open: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}.`
+      ? `${WINTER_DATES} Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay} at any time during the break.`
       : `Office hours: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}. If you prefer a fixed time, send the visit form on the admissions page and the office will confirm it.`,
     links: [{ href: "/admissions/#visit", label: "Book a visit" }],
   },
@@ -183,9 +189,7 @@ const ITEMS: Item[] = [
     short: `Call ${SCHOOL.phoneDisplay}, or WhatsApp ${SCHOOL.whatsappDisplay}.`,
     detail: `Call during office hours; WhatsApp messages are welcome any time. You can also email ${SCHOOL.email}.`,
     links: [
-      { href: telHref, label: `Call ${SCHOOL.phoneDisplay}`, external: true },
-      { href: whatsappHref("Hello, I have a question about admissions at Kids Planet."), label: "WhatsApp", external: true },
-      { href: mailHref, label: "Email", external: true },
+      { href: mailHref, label: "Email the office", external: true },
     ],
   },
 ];
@@ -248,7 +252,7 @@ export default function AdmissionsFaqPage() {
                 ].map(([k, v]) => (
                   <tr key={k} className="border-b border-line/60">
                     <th scope="row" className="py-2.5 pr-4 align-top font-semibold text-ink">{k}</th>
-                    <td className="py-2.5 text-ink-soft">{v}</td>
+                    <td className="py-2.5 text-ink-soft"><PhoneText text={v} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -297,8 +301,8 @@ export default function AdmissionsFaqPage() {
           {ITEMS.map((i) => (
             <article key={i.id} id={i.id} className="scroll-mt-28 py-8">
               <h2 className="font-display text-2xl md:text-3xl">{i.q}</h2>
-              <p className="mt-3 text-lg font-semibold leading-relaxed text-ink">{i.short}</p>
-              <p className="mt-2 leading-relaxed text-ink-soft">{i.detail}</p>
+              <p className="mt-3 text-lg font-semibold leading-relaxed text-ink"><PhoneText text={i.short} /></p>
+              <p className="mt-2 leading-relaxed text-ink-soft"><PhoneText text={i.detail} /></p>
               {i.links && (
                 <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                   {i.links.map((l) =>
@@ -326,14 +330,11 @@ export default function AdmissionsFaqPage() {
         <div className="mx-auto mt-12 max-w-3xl">
           <p className="font-display text-2xl">Still have a question?</p>
           <p className="mt-3 leading-relaxed text-ink-soft">
-            Call {SCHOOL.phoneDisplay} or WhatsApp {SCHOOL.whatsappDisplay}, and the office will help.
+            <PhoneText text={`Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay}, and the office will help.`} />
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button href="/admissions/" size="md">
               Admissions page
-            </Button>
-            <Button href={telHref} external variant="secondary" size="md">
-              Call {SCHOOL.phoneDisplay}
             </Button>
           </div>
         </div>

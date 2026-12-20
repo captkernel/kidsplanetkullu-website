@@ -13,15 +13,14 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { SCHOOL } from "@/lib/constants";
 import { telHref, whatsappHref } from "@/lib/links";
+import { PhoneText } from "@/components/PhoneText";
 import {
   FEES,
   FEE_STATUS_SHORT,
-  YEAR_TOTAL_LABEL,
   PRESCHOOL_APPROACH,
   VISIT_LINE,
   VISIT_SHORT,
   WINTER_BREAK,
-  yearTotal,
   inr,
   AGES,
   AGE_NOTE,
@@ -121,7 +120,7 @@ export default function PreschoolPage() {
                   ["Session", SESSION_START],
                   ["Approach", PRESCHOOL_APPROACH],
                   ...(kgFee
-                    ? [["Fees", `${inr(yearTotal(kgFee))} a year for Pre-Nursery to UKG (${YEAR_TOTAL_LABEL.toLowerCase()}), plus a one-time registration for new admissions. ${FEE_STATUS_SHORT}`]]
+                    ? [["Fees", `Pre-Nursery to UKG: tuition ${inr(kgFee.quarter)} a quarter, annual charge ${inr(kgFee.annual)} (paid in two halves), one-time registration ${inr(kgFee.admission)} for new admissions. ${FEE_STATUS_SHORT}`]]
                     : []),
                   ["Visit", VISIT_SHORT],
                   ["Phone", SCHOOL.phoneDisplay],
@@ -130,7 +129,7 @@ export default function PreschoolPage() {
                 ].map(([k, v]) => (
                   <tr key={k} className="border-b border-line/60">
                     <th scope="row" className="py-2.5 pr-4 align-top font-semibold text-ink">{k}</th>
-                    <td className="py-2.5 text-ink-soft">{v}</td>
+                    <td className="py-2.5 text-ink-soft"><PhoneText text={v} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -218,7 +217,8 @@ export default function PreschoolPage() {
           <div className="mt-12">
             <p className="font-display text-2xl">Come and see a class.</p>
             <p className="mt-3 leading-relaxed text-ink-soft">
-              {VISIT_LINE} Call {SCHOOL.phoneDisplay} or WhatsApp {SCHOOL.whatsappDisplay} and the office will help.
+              {VISIT_LINE}{" "}
+              <PhoneText text={`Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay} and the office will help.`} />
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/admissions/apply/" size="md">

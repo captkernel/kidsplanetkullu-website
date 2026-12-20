@@ -16,6 +16,7 @@ import { Constellation } from "@/components/Constellation";
 import { InquiryForm } from "@/components/InquiryForm";
 import { SCHOOL } from "@/lib/constants";
 import { telHref } from "@/lib/links";
+import { PhoneText } from "@/components/PhoneText";
 
 const DESCRIPTION =
   "Admissions open for 2027-28 at Kids Planet School, Dhalpur, Kullu. Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+. Call 94180 23454.";
@@ -30,9 +31,9 @@ import {
   FEES_SESSION,
   FEE_STATUS,
   FEE_STATUS_SHORT,
-  YEAR_TOTAL_LABEL,
+  FEE_NOTE,
+  FEE_PARTS_TEXT,
   VISIT_LINE,
-  yearTotal,
   inr,
   AGES,
   AGE_NOTE,
@@ -78,7 +79,7 @@ const FAQ: { q: string; a: string }[] = [
     q: "What are the fees?",
     a:
       FEES.length > 0
-        ? `${FEE_STATUS_SHORT} The yearly total (annual charge and four quarters of tuition) is ${FEES.map((f) => `${inr(yearTotal(f))} for ${f.stage}`).join(", ")}. New admissions also pay a one-time registration. The full fee structure is at kidsplanetkullu.com/fees/.`
+        ? `${FEE_STATUS_SHORT} ${FEE_PARTS_TEXT} The full fee structure is at kidsplanetkullu.com/fees/.`
         : "Fees are set by stage. Call or visit and the office will walk you through the breakdown for your child's class.",
   },
   {
@@ -240,21 +241,21 @@ export default function AdmissionsPage() {
               </h3>
               {FEES.length > 0 ? (
                 <>
-                  <p className="mt-4 text-sm leading-relaxed text-ink-soft">{FEE_STATUS}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-ink-soft"><PhoneText text={FEE_STATUS} /></p>
+                  {/* The separate parts only, never a sum (Karan, 20 Dec 2026). */}
                   <ul className="mt-4 divide-y divide-line/70 border-y border-line/70 text-sm">
                     {FEES.map((f) => (
-                      <li key={f.stage} className="flex items-baseline justify-between gap-4 py-2.5">
+                      <li key={f.stage} className="py-2.5">
                         <span className="font-medium text-ink">{f.stage}</span>
-                        <span className="text-right tabular-nums text-ink">
-                          {inr(yearTotal(f))}
-                          <span className="block text-xs text-ink-soft">a year</span>
+                        <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-ink-soft">
+                          <span>Registration <span className="tabular-nums text-ink">{inr(f.admission)}</span></span>
+                          <span>Annual charge <span className="tabular-nums text-ink">{inr(f.annual)}</span></span>
+                          <span>Tuition <span className="tabular-nums text-ink">{inr(f.quarter)}</span> a quarter</span>
                         </span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-xs leading-relaxed text-ink-soft">
-                    {YEAR_TOTAL_LABEL}. New admissions also pay a one-time registration.
-                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-ink-soft">{FEE_NOTE}</p>
                   <Button href="/fees/" size="md" className="mt-5">
                     See the full fee structure
                   </Button>
@@ -337,8 +338,8 @@ export default function AdmissionsPage() {
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
               Share a few details and a time that suits you, and the office
               will confirm your visit, usually within one working day.{" "}
-              {VISIT_LINE} Prefer to talk? Call {SCHOOL.phoneDisplay} during
-              office hours, or WhatsApp {SCHOOL.whatsappDisplay} any time.
+              {VISIT_LINE} Prefer to talk?{" "}
+              <PhoneText text={`Call ${SCHOOL.phoneDisplay} during office hours, or WhatsApp ${SCHOOL.whatsappDisplay} any time.`} />
             </p>
             <p className="mt-6 font-display text-xl italic text-primary">
               Come and see an ordinary morning here. It says more than we can.
@@ -368,8 +369,8 @@ export default function AdmissionsPage() {
               Admissions, answered.
             </h2>
             <p className="mt-5 leading-relaxed text-ink-soft">
-              Anything else? Call {SCHOOL.phoneDisplay} or WhatsApp{" "}
-              {SCHOOL.whatsappDisplay}, and the office will help.
+              Anything else?{" "}
+              <PhoneText text={`Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay}, and the office will help.`} />
             </p>
             <Link
               href="/admissions/faq/"

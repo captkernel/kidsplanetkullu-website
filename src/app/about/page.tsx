@@ -52,13 +52,22 @@ export default function AboutPage() {
       <Section tone="canvas">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <FadeIn>
-            <div className="overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-card)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/founders/founders-portrait.jpg"
-                alt="The two founders of Kids Planet School, Kullu, each seated at a desk in the school office"
-                className="h-full w-full object-cover"
-              />
+            {/* The founders' own portraits (20 Dec 2026): the photographs the school used for their
+                tribute at Parents' Day 2026. Sources: ParentsDay/show/art/founder_dadi.jpg and
+                _KP_Archive/media-originals/Media/Staff/Leadership/director.jpeg. */}
+            <div className="grid grid-cols-2 gap-4 sm:gap-5">
+              {[
+                { src: "/images/founders/neeta-parmar.jpg", name: "Mrs. Neeta Parmar", alt: "Mrs. Neeta Parmar, who founded Kids Planet School, Kullu in 2010" },
+                { src: "/images/founders/ranjeet-parmar.jpg", name: "Mr. Ranjeet Parmar", alt: "Mr. Ranjeet Parmar of Kids Planet School, Kullu, seated at his desk" },
+              ].map((p) => (
+                <figure key={p.src} className="min-w-0">
+                  <div className="overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-card)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt={p.alt} width={600} height={800} loading="lazy" className="aspect-[3/4] h-auto w-full object-cover" />
+                  </div>
+                  <figcaption className="mt-2.5 text-center font-display text-base text-ink sm:text-lg">{p.name}</figcaption>
+                </figure>
+              ))}
             </div>
           </FadeIn>
           <FadeIn delay={100}>
@@ -87,28 +96,32 @@ export default function AboutPage() {
       </Section>
 
       {/* From the Chairman & Principal. Current leadership's message, placed
-          respectfully alongside the founder heritage above. Swap the portrait
-          by dropping a file at /public/images/leadership/karan-parmar.jpg and
-          setting `src` on the img below. */}
+          respectfully alongside the founder heritage above. Portrait at
+          /public/images/leadership/karan-parmar.jpg. */}
       <Section tone="surface">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
           <FadeIn>
-            {/* Portrait slot: same framed, gold-ringed style as the faculty
-                tiles. Ready for Karan's real portrait. */}
-            <div className="relative mx-auto aspect-[3/4] w-full max-w-[320px] overflow-hidden rounded-2xl ring-1 ring-gold/40 lg:mx-0">
-              {/* When ready: replace this block with
-                  <img src="/images/leadership/karan-parmar.jpg" ... /> */}
-              <div className="flex h-full w-full items-center justify-center bg-primary/8 p-12">
+            {/* Karan's portrait (20 Dec 2026): Children's Day 2026, marketing/principal-photos/
+                3-portraits/ChildrensDay-seated-IMG_9694.jpg, cropped 3:4. */}
+            <figure className="mx-auto w-full max-w-[320px] lg:mx-0">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl ring-1 ring-gold/40">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/kp-crest-176.png" alt="" className="h-auto w-full max-w-[150px]" width={176} height={191} />
+                <img
+                  src="/images/leadership/karan-parmar.jpg"
+                  alt="Karan Parmar, Chairman and Principal of Kids Planet School, Kullu, seated at a classroom desk"
+                  width={720}
+                  height={960}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <span aria-hidden className="absolute right-3 top-3 text-lg text-gold">
+                  ✦
+                </span>
               </div>
-              <span
-                aria-hidden
-                className="absolute right-3 top-3 text-lg text-gold"
-              >
-                ✦
-              </span>
-            </div>
+              <figcaption className="mt-2.5 text-center text-sm text-ink-soft lg:text-left">
+                Karan Parmar, Chairman &amp; Principal
+              </figcaption>
+            </figure>
           </FadeIn>
           <FadeIn delay={100}>
             <Eyebrow>From the Chairman & Principal</Eyebrow>

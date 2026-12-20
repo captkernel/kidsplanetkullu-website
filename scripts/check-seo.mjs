@@ -4,6 +4,9 @@
 //
 // Every page: no "CBSE"/"ICSE"/"affiliated" text, no "185 children", no g.page review link, no
 // WhatsApp link to the old number (wa.me/919418023454).
+// Fees: never a sum (Karan, 20 Dec 2026). No "Yearly total", "First year", "total for the year" or
+// any old computed total (40,400 52,400 42,000 52,000 48,000 58,000, with or without commas or ₹)
+// in any page, its JSON-LD, llms.txt, llms-full.txt, or the text of any PDF in out/.
 // Indexable pages (no noindex, not a redirect stub): exactly one canonical, unique across the site,
 // equal to og:url and to the page's own address; exactly one H1; a title without a doubled
 // "| Kids Planet School, Kullu" suffix; valid JSON-LD including a page node tied to #website and
@@ -14,6 +17,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
+import { pdfText } from "./pdf-text.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = process.argv[2] || join(ROOT, "out");
@@ -56,6 +60,19 @@ const BANNED_TEXT = [
   [/\b185 children\b/i, '"185 children"'],
 ];
 
+// Fee totals. Matched on text with all whitespace removed, so PDF text (one glyph per run) and
+// "Yearly  total" both count.
+const FEE_TOTAL_TEXT = [
+  [/yearlytotal/i, '"Yearly total"'],
+  [/firstyear(?!s)/i, '"First year"'],
+  [/totalfortheyear/i, '"total for the year"'],
+  [/(?<![\d,.])(?:40,?400|52,?400|42,?000|52,?000|48,?000|58,?000)(?![\d,])/, "a fee total (40,400 / 52,400 / 42,000 / 52,000 / 48,000 / 58,000)"],
+];
+const feeTotalHits = (t) => {
+  const flat = t.replace(/\s+/g, "");
+  return FEE_TOTAL_TEXT.filter(([re]) => re.test(flat)).map(([, label]) => label);
+};
+
 const canonicals = new Map();
 const indexable = [];
 
@@ -77,6 +94,7 @@ for (const file of htmlFiles(OUT)) {
   for (const [re, label] of BANNED_TEXT) {
     if (re.test(text) || re.test(ldText)) err(path, `banned text ${label}`);
   }
+  for (const label of feeTotalHits(`${text} ${ldText}`)) err(path, `fee total shown: ${label}`);
 
   // ---- indexable pages only
   const robots = doc.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
@@ -157,6 +175,26 @@ const llms = existsSync(join(OUT, "llms.txt")) ? readFileSync(join(OUT, "llms.tx
 if (/wa\.me\/919418023454/.test(llms + (llmsFull || ""))) err("/llms.txt", "WhatsApp link to the old number");
 if (/\bCBSE\b|\bICSE\b|affiliat|185 children/i.test(llms)) err("/llms.txt", "banned text");
 if (!llms.includes("/llms-full.txt")) err("/llms.txt", "does not link /llms-full.txt");
+for (const label of feeTotalHits(llms)) err("/llms.txt", `fee total shown: ${label}`);
+for (const label of feeTotalHits(llmsFull || "")) err("/llms-full.txt", `fee total shown: ${label}`);
+
+// PDFs published with the site (the fees PDF): same fee-total rule on their text.
+function pdfFiles(dir) {
+  const found = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) {
+      if (!SKIP_DIRS.has(name)) found.push(...pdfFiles(p));
+    } else if (name.toLowerCase().endsWith(".pdf")) found.push(p);
+  }
+  return found;
+}
+for (const file of pdfFiles(OUT)) {
+  const rel = "/" + relative(OUT, file).split(sep).join("/");
+  const t = pdfText(readFileSync(file));
+  if (!t.replace(/\s+/g, "")) err(rel, "no readable text (cannot check it for fee totals)");
+  for (const label of feeTotalHits(t)) err(rel, `fee total shown: ${label}`);
+}
 
 for (const w of warnings) console.log(`warn  ${w}`);
 if (errors.length) {

@@ -61,6 +61,16 @@ export function Footer() {
                 Instagram
               </a>
             </p>
+            <p className="mt-2 text-sm text-canvas/70">
+              Find us on{" "}
+              <a href={SCHOOL.justdial} target="_blank" rel="noopener" className="font-semibold text-gold-soft transition-colors hover:text-gold">
+                Justdial
+              </a>{" "}
+              ·{" "}
+              <a href={SCHOOL.schoolspedia} target="_blank" rel="noopener" className="font-semibold text-gold-soft transition-colors hover:text-gold">
+                SchoolsPedia
+              </a>
+            </p>
           </div>
 
           <nav aria-label="Footer">

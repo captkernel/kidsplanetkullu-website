@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { SCHOOL } from "@/lib/constants";
 import { telHref } from "@/lib/links";
+import { PhoneText } from "@/components/PhoneText";
 import {
   FEES,
   FEES_SESSION,
@@ -20,18 +21,15 @@ import {
   FEE_NOTE,
   FEES_PDF,
   TUITION_DUE,
-  YEAR_TOTAL_LABEL,
-  FIRST_YEAR_LABEL,
-  yearTotal,
-  firstYearTotal,
   inr,
 } from "@/lib/admissionsFacts";
 
 // Every figure and every fee sentence comes from admissionsFacts.ts (the one fee state).
 // No sibling concession: not approved for publication (Karan, 20 Dec 2026).
+// No sum of the fees anywhere, only the separate parts (Karan, 20 Dec 2026).
 const PATH = "/fees/";
 const TITLE = "Fee Structure";
-const DESCRIPTION = `Kids Planet School, Kullu fees for ${FEES_SESSION}: registration, annual charge and quarterly tuition for Pre-Nursery to UKG, Class 1 to 5 and Class 6 to 8, with yearly totals.`;
+const DESCRIPTION = `Kids Planet School, Kullu fees for ${FEES_SESSION}: registration, annual charge and quarterly tuition for Pre-Nursery to UKG, Class 1 to 5 and Class 6 to 8.`;
 
 export const metadata: Metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -51,7 +49,7 @@ export default function FeesPage() {
       <PageHero
         eyebrow={`Fees, session ${FEES_SESSION}`}
         title="Kids Planet School fees"
-        intro={`What a year at Kids Planet costs, by stage, for the ${FEES_SESSION} session. Registration is paid once, the annual charge in two halves, and tuition every quarter.`}
+        intro={`The ${FEES_SESSION} fees at Kids Planet, by stage. Registration is paid once, the annual charge in two halves, and tuition every quarter.`}
       />
       <Breadcrumbs trail={[{ name: "Fees", path: PATH }]} />
 
@@ -63,10 +61,7 @@ export default function FeesPage() {
           >
             <Info aria-hidden size={19} strokeWidth={1.75} className="mt-1 shrink-0 text-primary" />
             <span>
-              <strong className="font-semibold">{FEE_STATUS_LEAD}</strong> {FEE_STATUS_NEXT}{" "}
-              <a href={telHref} className="no-print font-semibold text-primary underline underline-offset-4">
-                Call {SCHOOL.phoneDisplay}
-              </a>
+              <strong className="font-semibold">{FEE_STATUS_LEAD}</strong> <PhoneText text={FEE_STATUS_NEXT} />
             </span>
           </p>
 
@@ -107,28 +102,14 @@ export default function FeesPage() {
                       </th>
                       <td className="py-2.5 text-right align-top tabular-nums text-ink">{inr(f.annual)}</td>
                     </tr>
-                    <tr className="border-b border-line/70">
+                    <tr>
                       <th scope="row" className="py-2.5 pr-3 align-top font-medium text-ink">
                         Tuition per quarter
                         <span className="block text-xs font-normal text-ink-soft">
-                          × 4, due {TUITION_DUE.join(", ")}
+                          Four times a year, due {TUITION_DUE.join(", ")}
                         </span>
                       </th>
                       <td className="py-2.5 text-right align-top tabular-nums text-ink">{inr(f.quarter)}</td>
-                    </tr>
-                    <tr className="border-b border-line/70 bg-primary/5">
-                      <th scope="row" className="py-2.5 pl-2 pr-3 align-top font-semibold text-ink">
-                        {YEAR_TOTAL_LABEL}
-                      </th>
-                      <td className="py-2.5 pr-2 text-right align-top font-semibold tabular-nums text-ink">
-                        {inr(yearTotal(f))}
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row" className="py-2.5 pr-3 align-top font-medium text-ink">
-                        {FIRST_YEAR_LABEL}
-                      </th>
-                      <td className="py-2.5 text-right align-top tabular-nums text-ink">{inr(firstYearTotal(f))}</td>
                     </tr>
                   </tbody>
                 </table>

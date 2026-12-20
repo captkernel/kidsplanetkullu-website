@@ -7,6 +7,12 @@
 // Tuition is billed per QUARTER, four times a year. No 2027-28 figures exist yet (Karan, 20 Dec 2026).
 // When 2027-28 is fixed: change the amounts, FEES_SESSION and set NEXT_FEES_ANNOUNCED = true.
 // Do NOT add a sibling concession here: it is not approved for publication.
+// Phone numbers as written in running text. A notice, banner or paragraph shows each number ONCE,
+// as a link (calls tel:+919418023454, WhatsApp wa.me/918091692099): render strings that contain
+// them through <PhoneText>, which links them, and do not add a second "Call ..." link beside them.
+export const PHONE_SHORT = "94180 23454";
+export const WHATSAPP_SHORT = "80916 92099";
+
 export const FEES: { stage: string; admission: number; annual: number; quarter: number }[] = [
   { stage: "Pre-Nursery to UKG", admission: 12000, annual: 14000, quarter: 6600 },
   { stage: "Class 1 to 5", admission: 10000, annual: 14000, quarter: 7000 },
@@ -17,23 +23,31 @@ export const NEXT_FEES_SESSION = "2027-28";
 export const NEXT_FEES_ANNOUNCED: boolean = false;
 export const TUITION_DUE = ["10 March", "10 June", "10 September", "10 November"];
 export const FEES_PDF = "/fees/kids-planet-fees-2026-27.pdf";
-/** Yearly total: annual charge plus four quarters of tuition. */
-export const yearTotal = (f: { annual: number; quarter: number }) => f.annual + f.quarter * 4;
-/** First year for a new admission: the yearly total plus the one-time registration. */
-export const firstYearTotal = (f: { admission: number; annual: number; quarter: number }) => yearTotal(f) + f.admission;
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
-export const YEAR_TOTAL_LABEL = "Yearly total (annual charge + 4 quarters)";
-export const FIRST_YEAR_LABEL = "First year for a new admission (adds the one-time registration)";
+// NEVER show a sum of the fees (no yearly or first-year total) anywhere: only the separate parts,
+// registration, annual charge and tuition per quarter (Karan, 20 Dec 2026). check-seo.mjs fails the
+// build on "Yearly total", "First year", "total for the year" or any of the old computed totals.
 /** The one line every page uses to say which year's fees these are. */
 export const FEE_STATUS_LEAD = `These are the ${FEES_SESSION} fees.`;
 export const FEE_STATUS_NEXT = NEXT_FEES_ANNOUNCED
   ? ""
-  : `Fees for ${NEXT_FEES_SESSION} will be announced here; call 94180 23454 to ask.`;
+  : `Fees for ${NEXT_FEES_SESSION} will be announced here; call ${PHONE_SHORT} to ask.`;
 export const FEE_STATUS = `${FEE_STATUS_LEAD}${FEE_STATUS_NEXT ? " " + FEE_STATUS_NEXT : ""}`;
 /** Shorter form for tables and FAQ answers. */
 export const FEE_STATUS_SHORT = NEXT_FEES_ANNOUNCED
   ? `Fees shown are for ${FEES_SESSION}.`
   : `Fees for ${NEXT_FEES_SESSION} are not announced yet; these are the ${FEES_SESSION} fees.`;
+/** The fees in words, part by part, for FAQ answers and JSON-LD. Never a sum. */
+const byStage = (pick: (f: (typeof FEES)[number]) => number) => {
+  const v = FEES.map(pick);
+  return v.every((x) => x === v[0])
+    ? `${inr(v[0])} for every stage`
+    : FEES.map((f) => `${inr(pick(f))} for ${f.stage}`).join(", ");
+};
+export const FEE_PARTS_TEXT =
+  `Tuition per quarter is ${byStage((f) => f.quarter)}, paid four times a year (due ${TUITION_DUE.join(", ")}). ` +
+  `The annual charge is ${byStage((f) => f.annual)}, paid in two halves. ` +
+  `New admissions also pay a one-time registration of ${byStage((f) => f.admission)}.`;
 export const FEE_NOTE =
   "Registration is paid once, by new admissions only. The annual charge is paid in two halves. Tuition is paid every quarter, four times a year.";
 
@@ -52,18 +66,25 @@ export const PRESCHOOL_APPROACH = "Pre-Nursery to UKG is play-based.";
 // WhatsApp: 80916 92099 (its own number since 20 Dec 2026).
 export const WINTER_BREAK: boolean = true;
 export const WINTER_TITLE = "Winter break";
-export const WINTER_DATES =
-  "Classes 1 to 8 are on winter break from Sunday 27 December 2026 and return on Monday 8 February 2027. Pre-Nursery to UKG return on Monday 8 March 2027.";
-export const WINTER_CONTACT =
-  "Call 94180 23454 or WhatsApp 80916 92099 at any time during the break to ask questions or arrange a visit. Walk-ins resume when school reopens.";
+/** The notice (AdmissionsNotice), word for word as Karan wrote it on 20 Dec 2026. One line each,
+ * nothing added: no phone numbers inside the winter notice ("just this"). */
+export const WINTER_NOTICE_LINES = [
+  "Classes 1 to 8 are on winter break from Sunday 27 December 2026 and return on Monday 8 February 2027.",
+  "Pre-Nursery to UKG return on Monday 8 March 2027.",
+  "Walk-ins resume when school reopens.",
+];
+export const WINTER_NOTICE = WINTER_NOTICE_LINES.join(" ");
+/** The full dates, for the FAQ and llms.txt (same wording as the notice). */
+export const WINTER_DATES = WINTER_NOTICE_LINES.slice(0, 2).join(" ");
 
-/** How to visit, said once for the whole site. Follows the winter flag. */
+/** How to visit, said once for the whole site. Follows the winter flag. Carries NO phone number:
+ * every place that shows it already links the numbers once beside it. */
 export const VISIT_LINE = WINTER_BREAK
-  ? "During the winter break, call 94180 23454 or WhatsApp 80916 92099 to arrange a visit. Walk-ins resume when school reopens on 8 February 2027."
+  ? "During the winter break, call or WhatsApp the office to arrange a visit. Walk-ins resume when school reopens on 8 February 2027."
   : "Walk in on any working day. No appointment needed.";
-/** Very short form for "at a glance" tables. */
+/** Very short form for "at a glance" tables (the Phone and WhatsApp rows carry the numbers). */
 export const VISIT_SHORT = WINTER_BREAK
-  ? "Call 94180 23454 or WhatsApp 80916 92099 to arrange a visit during the winter break; walk-ins resume on 8 February 2027"
+  ? "Call or WhatsApp to arrange a visit during the winter break; walk-ins resume on 8 February 2027"
   : "Any working day, no appointment";
 
 // From 01-strategy/CLAIMS-SHEET.md (school policy).

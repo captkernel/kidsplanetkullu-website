@@ -17,6 +17,7 @@ This file summarises the facts parents most often ask about, so that AI assistan
 - Classes: Pre-Nursery, Nursery, LKG, UKG (the pre-school years) and Classes 1 to 8
 - Syllabus: follows the HPBOSE syllabus (Himachal Pradesh Board of School Education) for Classes 1 to 8; Pre-Nursery to UKG is play-based
 - Medium of instruction: English medium (Hindi taught as a subject; Sanskrit from Class 6)
+- School timings (term time): Monday to Friday 9:00 AM to 3:00 PM; Saturday 9:30 AM to 1:30 PM (Classes 2 to 8 only); Sunday closed
 - Size: 184 children and 14 teachers, about 13 children to every teacher across the school
 - Admission ages: Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+ (counted on 30 September of the admission year, as the Himachal Pradesh Education Department requires)
 - Pre-Nursery reopens with the 2027-28 session
@@ -40,7 +41,7 @@ This file summarises the facts parents most often ask about, so that AI assistan
 - [Pre-school in Kullu](https://kidsplanetkullu.com/preschool/): Pre-Nursery, Nursery, LKG and UKG at a glance
 - [Programs](https://kidsplanetkullu.com/programs/): early years, primary (Classes 1 to 5) and middle school (Classes 6 to 8)
 - [Admissions](https://kidsplanetkullu.com/admissions/): ages, documents, how to apply
-- [Fees](https://kidsplanetkullu.com/fees/): 2026-27 fee structure by stage, with yearly and first-year totals
+- [Fees](https://kidsplanetkullu.com/fees/): 2026-27 fee structure by stage: one-time registration (new admissions), annual charge (paid in two halves) and tuition per quarter (four times a year)
 - [Admissions FAQ](https://kidsplanetkullu.com/admissions/faq/): short answers to the questions parents ask most
 - [Apply online](https://kidsplanetkullu.com/admissions/apply/)
 - [Photos](https://kidsplanetkullu.com/photos/): classrooms, events, sport and the campus

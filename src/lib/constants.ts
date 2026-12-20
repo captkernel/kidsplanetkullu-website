@@ -34,6 +34,9 @@ export const SCHOOL = {
   justdial:
     "https://www.justdial.com/Kullu/Kids-Planet-Above-Circuit-House-Miyanbehar-Dhalpur/9999P1902-1902-221104022902-R7X7_BZDET",
   justdialRating: "4.4",
+  // School directory profile (Karan, 20 Dec 2026). Linked plainly (no nofollow) in the footer.
+  schoolspedia:
+    "https://www.schoolspedia.in/schools/himachal-pradesh/kullu/kullu-2/mc-kullu/kids-planet-school-2040201127",
   // Number of ratings behind it, as Justdial shows (20 Dec 2026). Always show both together.
   justdialCount: "23",
   mapUrl: "https://maps.app.goo.gl/wPPZwpFfuFCcPHuB9",

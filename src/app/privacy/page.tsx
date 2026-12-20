@@ -71,6 +71,30 @@ const ROWS: [string, string][] = [
   ],
 ];
 
+// Job applications from /careers/ (20 Dec 2026).
+const JOB_ROWS: [string, string][] = [
+  [
+    "What we collect",
+    "Your name, mobile number, email if you give one, the post you are interested in, your qualifications, experience, where you live, your note, and the CV and any second document you attach.",
+  ],
+  [
+    "Why",
+    "Only to consider you for a post at the school, now or in a later session, and to contact you about it.",
+  ],
+  [
+    "Who sees it",
+    "The Principal, the school management and the school office. Your CV is kept in a private store with no public link; the office moves it into the school's own records and removes it from the online store. We do not share it with anyone else.",
+  ],
+  [
+    "How long we keep it",
+    "Up to 12 months from when you apply, then it is deleted. If you join the school, it becomes part of your staff record.",
+  ],
+  [
+    "Deleting it sooner",
+    "Call or WhatsApp the office, or write to us, and we will delete your application and CV within seven working days.",
+  ],
+];
+
 export default function PrivacyPage() {
   return (
     <>
@@ -90,6 +114,17 @@ export default function PrivacyPage() {
             </div>
           ))}
         </dl>
+        <div id="job-applications" className="mt-12 max-w-3xl scroll-mt-28">
+          <h2 className="font-display text-2xl text-primary">If you apply for a job</h2>
+          <dl className="mt-2 divide-y divide-line">
+            {JOB_ROWS.map(([k, v]) => (
+              <div key={k} className="grid gap-2 py-5 md:grid-cols-[14rem_1fr] md:gap-8">
+                <dt className="font-semibold text-ink">{k}</dt>
+                <dd className="leading-relaxed text-ink-soft">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <div id="visits" className="mt-12 max-w-3xl scroll-mt-28">
           <h2 className="font-display text-2xl text-primary">When you only visit this website</h2>
           <p className="mt-4 leading-relaxed text-ink-soft">
@@ -125,7 +160,7 @@ export default function PrivacyPage() {
           <a href={telHref} className="font-semibold text-primary">{SCHOOL.phoneDisplay}</a>{" "}
           or write to{" "}
           <a href={mailHref} className="font-semibold text-primary">{SCHOOL.email}</a>.
-          Only a parent or guardian should fill in the forms on this website.
+          Only a parent or guardian should fill in the admission forms on this website.
         </p>
         <p className="mt-4 text-sm text-ink-soft">{SCHOOL.address}</p>
       </Section>

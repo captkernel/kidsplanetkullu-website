@@ -10,13 +10,20 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Card } from "@/components/ui/Card";
 import { SCHOOL } from "@/lib/constants";
 import { mailHref, whatsappHref } from "@/lib/links";
+import { careersOnline } from "@/lib/careers";
+import { CareersForm } from "@/components/careers/CareersForm";
+import { CareersGate } from "@/components/careers/CareersGate";
 
 // Evergreen careers page. No vacancies are listed and there is NO JobPosting markup, because no
 // real opening is confirmed. TODO: add real openings + JobPosting JSON-LD when Karan confirms a vacancy.
+// The application form (20 Dec 2026) posts to the kp-admissions Worker (/api/careers/apply); the office
+// reads applications in the portal under Careers -> Job Applications. Without the backend configured at
+// build time, or until the Worker's /health reports features.careers (CareersGate), the form is left out
+// and the email / WhatsApp card below is the way to apply.
 const PATH = "/careers/";
 const TITLE = "Teacher Jobs & Careers";
 const DESCRIPTION =
-  "Teach at Kids Planet School, Dhalpur, Kullu: an English-medium school for Pre-Nursery to Class 8, since 2010. Send your CV by email or WhatsApp.";
+  "Teach at Kids Planet School, Dhalpur, Kullu: an English-medium school for Pre-Nursery to Class 8, since 2010. Apply online with your CV, or send it by email or WhatsApp.";
 
 const LOOK_FOR = [
   "You speak and teach in clear English.",
@@ -72,6 +79,14 @@ export default function CareersPage() {
           <Card className="h-fit p-7 md:p-8">
             <Eyebrow>How to apply</Eyebrow>
             <h2 className="mt-3 font-display text-2xl">Send a CV and a short note.</h2>
+            {careersOnline && (
+              <CareersGate>
+                <p className="mt-3 leading-relaxed text-ink-soft">
+                  <a href="#apply" className="font-semibold text-primary underline underline-offset-4">Apply online below</a>,
+                  or send it by email or WhatsApp.
+                </p>
+              </CareersGate>
+            )}
             <p className="mt-3 leading-relaxed text-ink-soft">
               Tell us which classes or subjects you would like to teach, and where you have taught before.
             </p>
@@ -98,6 +113,23 @@ export default function CareersPage() {
           </Card>
         </div>
       </Section>
+
+      {careersOnline && (
+        <CareersGate>
+        <Section tone="surface" className="!py-12 md:!py-16">
+          <div id="apply" className="mx-auto max-w-3xl scroll-mt-28">
+            <Eyebrow>Apply online</Eyebrow>
+            <h2 className="mt-3 font-display text-3xl">Your application, straight to the school office.</h2>
+            <p className="mt-4 rounded-xl border border-line bg-canvas px-4 py-3 leading-relaxed text-ink">
+              No specific openings right now; we keep applications on file for the next session.
+            </p>
+            <div className="mt-8">
+              <CareersForm />
+            </div>
+          </div>
+        </Section>
+        </CareersGate>
+      )}
     </>
   );
 }
