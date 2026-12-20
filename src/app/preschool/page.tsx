@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { AdmissionsNotice } from "@/components/AdmissionsNotice";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -10,7 +13,20 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { SCHOOL } from "@/lib/constants";
 import { telHref, whatsappHref } from "@/lib/links";
-import { FEES, FEES_SESSION, yearTotal, inr, AGES, AGE_NOTE, SESSION_START } from "@/lib/admissionsFacts";
+import {
+  FEES,
+  FEE_STATUS_SHORT,
+  YEAR_TOTAL_LABEL,
+  PRESCHOOL_APPROACH,
+  VISIT_LINE,
+  VISIT_SHORT,
+  WINTER_BREAK,
+  yearTotal,
+  inr,
+  AGES,
+  AGE_NOTE,
+  SESSION_START,
+} from "@/lib/admissionsFacts";
 import programs from "@/content/programs.json";
 
 // Answer-first page for "play school / pre-school in Kullu" questions, written so a parent or an
@@ -21,11 +37,12 @@ import programs from "@/content/programs.json";
 const PATH = "/preschool/";
 const ADDRESS = "Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101";
 
+const DESCRIPTION =
+  "Pre-Nursery, Nursery, LKG and UKG at Kids Planet School, Gurubehar, Dhalpur, Kullu. English medium since 2010, about 13 children to every teacher. Call 94180 23454.";
 export const metadata: Metadata = pageMetadata({
   path: PATH,
   title: "Pre-school in Kullu: Pre-Nursery to UKG",
-  description:
-    "Pre-Nursery, Nursery, LKG and UKG at Kids Planet School, Gurubehar, Dhalpur, Kullu. English medium since 2010, about 13 children to every teacher. Walk in any working day.",
+  description: DESCRIPTION,
 });
 
 const STAGE_IDS = ["pre-nursery", "nursery", "lkg", "ukg"];
@@ -38,11 +55,15 @@ const preAges = AGES.filter(([cls]) => /Nursery|LKG|UKG/.test(cls));
 const CHECKLIST = [
   {
     q: "Visit while classes are running",
-    a: "Look at how teachers speak to the youngest children, how a crying child is settled, and whether the rooms are clean and bright. At Kids Planet you can walk in on any working day, with no appointment.",
+    a: `Look at how teachers speak to the youngest children, how a crying child is settled, and whether the rooms are clean and bright. ${
+      WINTER_BREAK
+        ? "Kids Planet's pre-school classes are on winter break until Monday 8 March 2027; call or WhatsApp to arrange a visit."
+        : "At Kids Planet you can walk in on any working day, with no appointment."
+    }`,
   },
   {
     q: "Ask how many children there are for each teacher",
-    a: "Small numbers matter most at two, three and four. Kids Planet has 185 children and 14 teachers, about 13 children to every teacher.",
+    a: "Small numbers matter most at two, three and four. Kids Planet has 184 children and 14 teachers, about 13 children to every teacher.",
   },
   {
     q: "Check the admission age",
@@ -63,6 +84,7 @@ const linkCls = "font-semibold text-primary underline decoration-primary/30 unde
 export default function PreschoolPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ path: PATH, name: "Pre-school in Kullu: Pre-Nursery to UKG | Kids Planet School, Kullu", description: DESCRIPTION })} />
       <PageHero
         eyebrow="Pre-school in Kullu"
         title={
@@ -80,7 +102,9 @@ export default function PreschoolPage() {
             Call {SCHOOL.phoneDisplay}
           </Button>
         </div>
+        <AdmissionsNotice className="mt-6 max-w-2xl" />
       </PageHero>
+      <Breadcrumbs trail={[{ name: "Pre-school", path: PATH }]} />
 
       <Section tone="canvas" className="!py-14 md:!py-20">
         <div className="grid gap-8 lg:grid-cols-2">
@@ -91,15 +115,17 @@ export default function PreschoolPage() {
                 {[
                   ["Classes", "Pre-Nursery, Nursery, LKG, UKG, then Classes 1 to 8"],
                   ["Medium", "English"],
-                  ["Teachers", "14 teachers for 185 children, about 13 to every teacher"],
+                  ["Teachers", "14 teachers for 184 children, about 13 to every teacher"],
                   ["Since", String(SCHOOL.founded)],
                   ["Pre-Nursery", "From 2 years. Reopens with the 2027-28 session"],
                   ["Session", SESSION_START],
+                  ["Approach", PRESCHOOL_APPROACH],
                   ...(kgFee
-                    ? [["Fees", `${inr(yearTotal(kgFee))} for the year for Pre-Nursery to UKG (${FEES_SESSION}). 2027-28 fees are not announced yet.`]]
+                    ? [["Fees", `${inr(yearTotal(kgFee))} a year for Pre-Nursery to UKG (${YEAR_TOTAL_LABEL.toLowerCase()}), plus a one-time registration for new admissions. ${FEE_STATUS_SHORT}`]]
                     : []),
-                  ["Visit", "Walk in on any working day, no appointment"],
-                  ["Phone / WhatsApp", SCHOOL.phoneDisplay],
+                  ["Visit", VISIT_SHORT],
+                  ["Phone", SCHOOL.phoneDisplay],
+                  ["WhatsApp", SCHOOL.whatsappDisplay],
                   ["Address", ADDRESS],
                 ].map(([k, v]) => (
                   <tr key={k} className="border-b border-line/60">
@@ -130,7 +156,10 @@ export default function PreschoolPage() {
               </tbody>
             </table>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{AGE_NOTE}</p>
-            <p className="mt-4 text-sm">
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <Link href="/fees/" className={linkCls}>
+                Full fee structure
+              </Link>
               <Link href="/admissions/faq/" className={linkCls}>
                 All admissions questions, answered
               </Link>
@@ -189,7 +218,7 @@ export default function PreschoolPage() {
           <div className="mt-12">
             <p className="font-display text-2xl">Come and see a class.</p>
             <p className="mt-3 leading-relaxed text-ink-soft">
-              Walk in on any working day, or call or WhatsApp {SCHOOL.phoneDisplay} and the office will help.
+              {VISIT_LINE} Call {SCHOOL.phoneDisplay} or WhatsApp {SCHOOL.whatsappDisplay} and the office will help.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/admissions/apply/" size="md">

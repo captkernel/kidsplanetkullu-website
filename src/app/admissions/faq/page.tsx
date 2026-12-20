@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { pageMetadata, getFaqJsonLd, jsonLdHtml } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AdmissionsNotice } from "@/components/AdmissionsNotice";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -11,7 +13,16 @@ import { SCHOOL } from "@/lib/constants";
 import { telHref, whatsappHref, mailHref } from "@/lib/links";
 import {
   FEES,
-  FEES_SESSION,
+  FEE_STATUS_SHORT,
+  FEE_NOTE,
+  BOARD_LINE,
+  BOARD_EXPANDED,
+  BOARD_SHORT,
+  PRESCHOOL_APPROACH,
+  VISIT_LINE,
+  VISIT_SHORT,
+  WINTER_BREAK,
+  WINTER_DATES,
   yearTotal,
   inr,
   AGES,
@@ -28,7 +39,7 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
   title: `Admissions FAQ ${SCHOOL.admissionsYear}`,
   description:
-    "Admission ages, classes, fees and how to apply at Kids Planet School, Dhalpur, Kullu. Short answers first. Walk in, or call 94180 23454.",
+    "Admission ages, classes, board, fees and how to apply at Kids Planet School, Dhalpur, Kullu. Short answers first. Call 94180 23454.",
 });
 
 // Answer-first: `short` is the direct answer, `detail` the rest. The FAQPage JSON-LD uses
@@ -65,7 +76,7 @@ const ITEMS: Item[] = [
     id: "open",
     q: "Are admissions open for 2027-28?",
     short: "Yes. Admissions for 2027-28 are open now, from Pre-Nursery to Class 8.",
-    detail: "Apply online, call the office, or walk in on any working day.",
+    detail: `Apply online or call the office. ${VISIT_LINE}`,
     links: [{ href: "/admissions/apply/", label: "Apply online" }],
   },
   {
@@ -73,6 +84,13 @@ const ITEMS: Item[] = [
     q: "When does the 2027-28 session begin?",
     short: SESSION_START,
     detail: "Admissions for the 2027-28 session are open now.",
+  },
+  {
+    id: "board",
+    q: "Which board does Kids Planet follow?",
+    short: BOARD_LINE,
+    detail: `${BOARD_EXPANDED} ${PRESCHOOL_APPROACH}`,
+    links: [{ href: "/programs/", label: "What each stage learns" }],
   },
   {
     id: "medium",
@@ -86,13 +104,13 @@ const ITEMS: Item[] = [
     q: "What are the fees?",
     short:
       FEES.length > 0
-        ? `Fees for 2027-28 are not announced yet. For the current session (${FEES_SESSION}) the total for the year is ${feeTotals}.`
-        : "Fees for 2027-28 are not announced yet.",
+        ? `${FEE_STATUS_SHORT} The yearly total (annual charge + 4 quarters) is ${feeTotals}.`
+        : FEE_STATUS_SHORT,
     detail:
       FEES.length > 0
-        ? `New admissions also pay a one-time registration of ${FEES.map((f) => `${inr(f.admission)} for ${f.stage}`).join(", ")}. Tuition is paid in four instalments through the year and annual charges in two halves. Any change for 2027-28 will be shown in the fees table on the admissions page.`
+        ? `New admissions also pay a one-time registration of ${FEES.map((f) => `${inr(f.admission)} for ${f.stage}`).join(", ")}. ${FEE_NOTE} The full fee structure is on the fees page.`
         : "Call or visit and the office will walk you through the breakdown for your child's class.",
-    links: [{ href: "/admissions/#fees", label: "See the full fees table" }],
+    links: [{ href: "/fees/", label: "See the full fee structure" }],
   },
   {
     id: "apply-fee",
@@ -115,8 +133,12 @@ const ITEMS: Item[] = [
   {
     id: "walk-in",
     q: "Can I visit the school without an appointment?",
-    short: "Yes. Walk in on any working day; no appointment is needed.",
-    detail: `Office hours: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}. If you prefer a fixed time, send the visit form on the admissions page and the office will confirm it.`,
+    short: WINTER_BREAK
+      ? "Not during the winter break. Call or WhatsApp to arrange a visit; walk-ins resume when school reopens."
+      : "Yes. Walk in on any working day; no appointment is needed.",
+    detail: WINTER_BREAK
+      ? `${WINTER_DATES} Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay} at any time during the break. Office hours when school is open: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}.`
+      : `Office hours: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}. If you prefer a fixed time, send the visit form on the admissions page and the office will confirm it.`,
     links: [{ href: "/admissions/#visit", label: "Book a visit" }],
   },
   {
@@ -136,7 +158,7 @@ const ITEMS: Item[] = [
     id: "class-size",
     q: "How many children are there to each teacher?",
     short: "About 13 children to every teacher.",
-    detail: "The school has 185 children and 14 teachers.",
+    detail: "The school has 184 children and 14 teachers.",
   },
   {
     id: "since",
@@ -158,7 +180,7 @@ const ITEMS: Item[] = [
   {
     id: "contact",
     q: "How do I contact the admissions office?",
-    short: `Call ${SCHOOL.phoneDisplay}, or message the same number on WhatsApp.`,
+    short: `Call ${SCHOOL.phoneDisplay}, or WhatsApp ${SCHOOL.whatsappDisplay}.`,
     detail: `Call during office hours; WhatsApp messages are welcome any time. You can also email ${SCHOOL.email}.`,
     links: [
       { href: telHref, label: `Call ${SCHOOL.phoneDisplay}`, external: true },
@@ -197,7 +219,14 @@ export default function AdmissionsFaqPage() {
             Call {SCHOOL.phoneDisplay}
           </Button>
         </div>
+        <AdmissionsNotice className="mt-6 max-w-2xl" />
       </PageHero>
+      <Breadcrumbs
+        trail={[
+          { name: "Admissions", path: "/admissions/" },
+          { name: "Admissions FAQ", path: PATH },
+        ]}
+      />
 
       {/* At a glance: the facts AI assistants and hurried parents look for, as a table. */}
       <Section tone="canvas" className="!py-14 md:!py-20">
@@ -211,8 +240,10 @@ export default function AdmissionsFaqPage() {
                   ["Medium", "English"],
                   ["Admissions", `Open for ${SCHOOL.admissionsYear}`],
                   ["Fee to apply", "None"],
-                  ["Walk-in", "Any working day, no appointment"],
-                  ["Phone / WhatsApp", SCHOOL.phoneDisplay],
+                  ["Board", BOARD_SHORT],
+                  ["Visit", VISIT_SHORT],
+                  ["Phone", SCHOOL.phoneDisplay],
+                  ["WhatsApp", SCHOOL.whatsappDisplay],
                   ["Address", ADDRESS],
                 ].map(([k, v]) => (
                   <tr key={k} className="border-b border-line/60">
@@ -295,7 +326,7 @@ export default function AdmissionsFaqPage() {
         <div className="mx-auto mt-12 max-w-3xl">
           <p className="font-display text-2xl">Still have a question?</p>
           <p className="mt-3 leading-relaxed text-ink-soft">
-            Call {SCHOOL.phoneDisplay} or message us on WhatsApp, and the office will help.
+            Call {SCHOOL.phoneDisplay} or WhatsApp {SCHOOL.whatsappDisplay}, and the office will help.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button href="/admissions/" size="md">

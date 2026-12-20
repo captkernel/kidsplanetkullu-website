@@ -58,7 +58,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`${"wideOnly" in item ? "hidden xl:inline-block" : ""} rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                 isActive(item.href)
                   ? "text-primary"
                   : "text-ink-soft hover:text-primary"
@@ -88,9 +88,13 @@ export function Header() {
             <UserRound size={16} strokeWidth={1.75} />
             Parent Login
           </Link>
-          <Button href="/admissions#enquire" variant="secondary" size="md" className="hidden whitespace-nowrap xl:inline-flex">
-            Enquire
-          </Button>
+          {/* Wrapped: a `hidden` class on the Button itself loses to its own inline-flex, which
+              pushed "Book a Visit" off a 1024px screen. */}
+          <span className="hidden xl:inline-flex">
+            <Button href="/admissions#enquire" variant="secondary" size="md" className="whitespace-nowrap">
+              Enquire
+            </Button>
+          </span>
           <Button href="/admissions#visit" variant="primary" size="md" className="whitespace-nowrap">
             Book a Visit
           </Button>

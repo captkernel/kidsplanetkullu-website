@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { AdmissionsNotice } from "@/components/AdmissionsNotice";
+import { VISIT_LINE } from "@/lib/admissionsFacts";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
@@ -8,11 +12,12 @@ import { ApplyForm } from "@/components/admissions/ApplyForm";
 import { SCHOOL } from "@/lib/constants";
 import { telHref } from "@/lib/links";
 
+const DESCRIPTION =
+  "Apply online for admission to Kids Planet School, Dhalpur, Kullu. Pre-Nursery to Class 8. About five minutes on your phone, no fee to apply.";
 export const metadata: Metadata = pageMetadata({
   path: "/admissions/apply/",
   title: `Apply online for ${SCHOOL.admissionsYear}`,
-  description:
-    "Apply online for admission to Kids Planet School, Dhalpur, Kullu. Pre-Nursery to Class 8. About five minutes on your phone, no fee to apply.",
+  description: DESCRIPTION,
 });
 
 const KEEP_READY = [
@@ -24,6 +29,7 @@ const KEEP_READY = [
 export default function ApplyPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ path: "/admissions/apply/", name: `Apply online for ${SCHOOL.admissionsYear} | Kids Planet School, Kullu`, description: DESCRIPTION })} />
       <PageHero
         eyebrow={`Admissions ${SCHOOL.admissionsYear}`}
         title={
@@ -31,7 +37,15 @@ export default function ApplyPage() {
             Apply online, <em className="italic text-primary">in about five minutes.</em>
           </>
         }
-        intro="Fill this in on your phone, and the office will call you to fix a visit. There is no fee to apply, and nothing is final until you have seen the school."
+        intro="Fill this in on your phone, and the office will call you to fix a visit. There is no fee to apply, and sending the form does not confirm a seat: nothing is final until you have seen the school."
+      >
+        <AdmissionsNotice className="max-w-2xl" />
+      </PageHero>
+      <Breadcrumbs
+        trail={[
+          { name: "Admissions", path: "/admissions/" },
+          { name: "Apply online", path: "/admissions/apply/" },
+        ]}
       />
       <Section tone="canvas" className="!py-12 md:!py-16">
         <div className="grid gap-10 lg:grid-cols-[1.5fr_0.9fr]">
@@ -57,8 +71,7 @@ export default function ApplyPage() {
                 <a href={telHref} className="font-semibold text-primary">
                   {SCHOOL.phoneDisplay}
                 </a>{" "}
-                during office hours, or walk in on any working day. We can fill
-                the form with you.
+                during office hours. {VISIT_LINE} We can fill the form with you.
               </p>
             </div>
             <div>

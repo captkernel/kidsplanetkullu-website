@@ -42,13 +42,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: SCHOOL.name,
+    siteName: "Kids Planet School, Kullu",
     title: "Kids Planet School, Dhalpur Kullu",
     description:
-      "A Pre-Nursery to Class 8 school in the Kullu Valley since 2010. Small classes, thirteen children to every teacher. Admissions open for 2027-28.",
+      "A Pre-Nursery to Class 8 school in the Kullu Valley since 2010, with about thirteen children to every teacher across the school. Admissions open for 2027-28.",
     url: "/",
     locale: "en_IN",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${SCHOOL.name}` }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Kids Planet School crest, Dhalpur, Kullu: Explore & Excel, since 2010" }],
   },
 };
 
@@ -62,7 +62,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${newsreader.variable}`}>
+    // suppressHydrationWarning: the inline script below adds the `js` class before React hydrates.
+    <html lang="en" className={`${jakarta.variable} ${newsreader.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Scroll-reveal content stays visible unless JavaScript runs (see .reveal in globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-[100dvh] antialiased">
         <a
           href="#main"

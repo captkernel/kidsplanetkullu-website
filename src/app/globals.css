@@ -78,20 +78,22 @@
 /* ============================================================
    Scroll reveal — the ONLY motion primitive. Gated on
    prefers-reduced-motion (elements start visible if reduced).
+   Content is VISIBLE by default: it is hidden for the fade only when
+   the inline script in layout.tsx has put the `js` class on <html>,
+   so crawlers, no-JS visitors and failed hydration still see it.
    ============================================================ */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
   will-change: opacity, transform;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
 @media (prefers-reduced-motion: reduce) {
+  html.js .reveal:not(.is-visible),
   .reveal {
     opacity: 1;
     transform: none;
@@ -333,4 +335,29 @@ html, body { overflow-x: clip; }
 .kp-hero :focus-visible,
 footer :focus-visible {
   outline-color: var(--color-gold) !important;
+}
+
+/* ============================================================
+   Print: the fee page's "Print or save as PDF" (and any page) prints
+   the content only, without the site chrome or floating bars.
+   ============================================================ */
+@media print {
+  body > header,
+  body > footer,
+  [data-site-bar],
+  .no-print,
+  .fixed {
+    display: none !important;
+  }
+  .print-only { display: block !important; }
+  html { font-size: 11px; }
+  html, body { background: #fff !important; }
+  .print-only.print-flex { display: flex !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  main section { padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; }
+  main h1 { font-size: 1.9rem !important; }
+  .fees-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.6rem !important; }
+  .fee-card { break-inside: avoid; box-shadow: none !important; padding: 0.75rem !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  @page { size: A4; margin: 14mm; }
 }

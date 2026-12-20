@@ -1,40 +1,52 @@
 # Kids Planet School, Kullu
 
-> Kids Planet School is an English-medium school in Gurubehar, Dhalpur, Kullu, Himachal Pradesh, India (PIN 175101), for children from Pre-Nursery to Class 8 (ages 2 to 14). It was founded in 2010 by Mrs Neeta Parmar. Admissions for the 2027-28 session are open.
+> Kids Planet School is an English-medium school in Gurubehar, Dhalpur, Kullu, Himachal Pradesh, India (PIN 175101), for children from Pre-Nursery to Class 8 (ages 2 to 14). It was founded in 2010 by Mrs Neeta Parmar. It follows the HPBOSE syllabus for Classes 1 to 8. Admissions for the 2027-28 session are open.
 
-This file summarises the facts parents most often ask about, so that AI assistants can answer accurately. Every fact here is also stated on the linked pages. Not to be confused with unrelated "Kids Planet" nurseries or schools in other cities or countries: this is the school in Dhalpur, Kullu.
+This file summarises the facts parents most often ask about, so that AI assistants can answer accurately. Every fact here is also stated on the linked pages. Not to be confused with unrelated "Kids Planet" nurseries or schools in other cities or countries: this is the school in Dhalpur, Kullu. The full text of every page is in [llms-full.txt](https://kidsplanetkullu.com/llms-full.txt), and each page has a Markdown copy at its address plus index.md (for example https://kidsplanetkullu.com/fees/index.md).
 
 ## Key facts
 
 - Name: Kids Planet School (also called Kids Planet, Kids Planet Kullu)
-- Address: Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101, India
-- Phone and WhatsApp: +91 94180 23454
+- Address: Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101, India (landmark: above Circuit House Road, Miyanbehar, Gurubehar, Dhalpur)
+- Phone (calls): +91 94180 23454
+- WhatsApp: +91 80916 92099
 - Email: kidsplanetkullu@gmail.com
 - Website: https://kidsplanetkullu.com
 - UDISE code: 02040201127
 - Founded: 2010, by Mrs Neeta Parmar, who had taught for over fifty years
 - Classes: Pre-Nursery, Nursery, LKG, UKG (the pre-school years) and Classes 1 to 8
+- Syllabus: follows the HPBOSE syllabus (Himachal Pradesh Board of School Education) for Classes 1 to 8; Pre-Nursery to UKG is play-based
 - Medium of instruction: English medium (Hindi taught as a subject; Sanskrit from Class 6)
-- Size: 185 children and 14 teachers, about 13 children to every teacher
+- Size: 184 children and 14 teachers, about 13 children to every teacher across the school
 - Admission ages: Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+ (counted on 30 September of the admission year, as the Himachal Pradesh Education Department requires)
 - Pre-Nursery reopens with the 2027-28 session
+- 2027-28 session: begins Monday 8 February 2027 for Classes 1 to 8, and Monday 8 March 2027 for Pre-Nursery to UKG
+- Fees: the 2026-27 fee structure is published at https://kidsplanetkullu.com/fees/ ; fees for 2027-28 are not announced yet
 - Computer classes in every class from Class 1; AI classes at every level, led by an AI expert
 - Reading: every child reads and gives a spoken book report
 - Timetabled: games for every class, karate (Classes 2 to 4), Spoken English (Classes 1 to 8)
 - Activities: art and craft, music, dance, sports, science exhibitions, cultural celebrations; four houses (Mercury, Venus, Mars, Jupiter)
 - Motto: Explore & Excel
-- Admission: walk in on any working day, no appointment needed; or apply online
+- Admission: apply online, or visit the school. Walk-ins on working days when school is open; no appointment needed.
+
+## Winter break 2026-27
+
+- Classes 1 to 8 are on winter break from Sunday 27 December 2026 and return on Monday 8 February 2027. Pre-Nursery to UKG return on Monday 8 March 2027.
+- During the break, call +91 94180 23454 or WhatsApp +91 80916 92099 at any time to ask questions or arrange a visit. Walk-ins resume when school reopens.
 
 ## Pages
 
 - [Home](https://kidsplanetkullu.com/): overview of the school
 - [Pre-school in Kullu](https://kidsplanetkullu.com/preschool/): Pre-Nursery, Nursery, LKG and UKG at a glance
 - [Programs](https://kidsplanetkullu.com/programs/): early years, primary (Classes 1 to 5) and middle school (Classes 6 to 8)
-- [Admissions](https://kidsplanetkullu.com/admissions/): ages, fees table, documents, how to apply
+- [Admissions](https://kidsplanetkullu.com/admissions/): ages, documents, how to apply
+- [Fees](https://kidsplanetkullu.com/fees/): 2026-27 fee structure by stage, with yearly and first-year totals
 - [Admissions FAQ](https://kidsplanetkullu.com/admissions/faq/): short answers to the questions parents ask most
 - [Apply online](https://kidsplanetkullu.com/admissions/apply/)
+- [Photos](https://kidsplanetkullu.com/photos/): classrooms, events, sport and the campus
 - [About](https://kidsplanetkullu.com/about/): history and founders
 - [Teachers](https://kidsplanetkullu.com/faculty/)
+- [Careers](https://kidsplanetkullu.com/careers/): how teachers can apply
 - [Contact and directions](https://kidsplanetkullu.com/contact/)
 
 ## Elsewhere

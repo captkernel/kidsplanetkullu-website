@@ -9,6 +9,7 @@ import {
   type AccountData, type Application, type Details, type Saved, type UploadedFile,
 } from "@/lib/admissions";
 import { SCHOOL } from "@/lib/constants";
+import { VISIT_LINE } from "@/lib/admissionsFacts";
 import { telHref, whatsappHref } from "@/lib/links";
 import { sessionId, track } from "@/lib/track";
 import { lastingId } from "@/lib/consent";
@@ -391,7 +392,7 @@ export function ApplyForm() {
         <h2 className="font-display text-2xl md:text-3xl">The online form opens shortly.</h2>
         <p className="mt-4 leading-relaxed text-ink-soft">
           Until then, call or message the school office and we will take your
-          child&rsquo;s details over the phone. You can also walk in on any working day.
+          child&rsquo;s details over the phone. {VISIT_LINE}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a href={telHref} className={primaryBtn}>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
 
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -9,11 +11,12 @@ import { Button } from "@/components/ui/Button";
 import { Constellation } from "@/components/Constellation";
 import facultyData from "@/data/faculty.generated.json";
 
+const DESCRIPTION =
+  "Meet the teaching staff of Kids Planet, Kullu. Fourteen trained, qualified teachers across Pre-Nursery to Class 8, thirteen children to every teacher.";
 export const metadata: Metadata = pageMetadata({
   path: "/faculty/",
   title: "Our Teachers",
-  description:
-    "Meet the teaching staff of Kids Planet, Kullu. Fourteen trained, qualified teachers across Pre-Nursery to Class 8, thirteen children to every teacher.",
+  description: DESCRIPTION,
 });
 
 // Data source: src/data/faculty.generated.json, exported from the Student Portal
@@ -115,11 +118,14 @@ function TeacherTile({ t, delay }: { t: StaffMember; delay: number }) {
 export default function FacultyPage() {
   return (
     <>
+      {/* CollectionPage only: staff are deliberately NOT listed as Person nodes. */}
+      <JsonLd data={webPageJsonLd({ path: "/faculty/", type: "CollectionPage", name: "Our Teachers | Kids Planet School, Kullu", description: DESCRIPTION })} />
       <PageHero
         eyebrow="Our teachers"
         title="Qualified teachers who give your child real personal attention."
         intro="Our strength is not a building. It is a team of trained, qualified teachers, with thirteen children to every teacher, so each child gets real attention."
       />
+      <Breadcrumbs trail={[{ name: "Our teachers", path: "/faculty/" }]} />
 
       <Section tone="canvas">
         <Eyebrow star>Our teaching team</Eyebrow>

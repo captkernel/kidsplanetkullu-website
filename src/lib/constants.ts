@@ -3,7 +3,7 @@ export const SCHOOL = {
   motto: "Explore & Excel",
   tagline: "Explore & Excel · Since 2010",
   description:
-    "Established in 2010 by Mrs. Neeta Parmar, Kids Planet is a Pre-Nursery to Class 8 English medium school in the heart of the Kullu Valley. 185 children, 14 teachers, small classes, and real personal attention for every family. Admissions open for 2027-28.",
+    "Established in 2010 by Mrs. Neeta Parmar, Kids Planet is a Pre-Nursery to Class 8 English medium school in the heart of the Kullu Valley. 184 children, 14 teachers, small classes, and real personal attention for every family. Admissions open for 2027-28.",
   founded: 2010,
   // Single source of truth for admissions messaging across the site.
   admissionsYear: "2027-28",
@@ -17,7 +17,9 @@ export const SCHOOL = {
   phone: "+919418023454",
   phoneDisplay: "+91 94180 23454",
   email: "kidsplanetkullu@gmail.com",
-  whatsapp: "919418023454",
+  // WhatsApp moved to its own number on 20 Dec 2026 (Karan). Calls stay on `phone` above.
+  whatsapp: "918091692099",
+  whatsappDisplay: "+91 80916 92099",
   classes: "Pre-Nursery – Class 8",
   ageRange: "Ages 2–14",
   timings: {
@@ -32,12 +34,18 @@ export const SCHOOL = {
   justdial:
     "https://www.justdial.com/Kullu/Kids-Planet-Above-Circuit-House-Miyanbehar-Dhalpur/9999P1902-1902-221104022902-R7X7_BZDET",
   justdialRating: "4.4",
+  // Number of ratings behind it, as Justdial shows (20 Dec 2026). Always show both together.
+  justdialCount: "23",
   mapUrl: "https://maps.app.goo.gl/wPPZwpFfuFCcPHuB9",
-  // Query embed for the school's own Google Maps listing (Plus Code X436+QPP). The old
-  // pb= embed pointed at a place id that does not exist, so the map showed no pin and
-  // sat about 240 m west of the school.
+  // Query embed at the verified Google Business Profile pin (31.9536711, 77.1071943; plus code
+  // X434+CWR), checked against the live listing on 20 Dec 2026. The earlier "X436+QPP" code was
+  // wrong: it resolves near the river, about 240 m east.
   mapEmbedUrl:
-    "https://www.google.com/maps?q=Kids+Planet,+X436%2BQPP,+Dhalpur,+Kullu,+Himachal+Pradesh&z=17&output=embed",
+    "https://www.google.com/maps?q=Kids+Planet+School,+X434%2BCWR,+Dhalpur,+Kullu,+Himachal+Pradesh&ll=31.9536711,77.1071943&z=17&output=embed",
+  // The GBP place, for anywhere that needs a URL with the coordinates in it.
+  mapPlaceUrl: "https://www.google.com/maps/place/Kids+Planet+School/@31.9536711,77.1071943,17z",
+  // How parents search the address (GBP search terms).
+  landmark: "Above Circuit House Road, Miyanbehar, Gurubehar, Dhalpur",
   // Live numbers from the school database (updated 2026-09-16: 14 active
   // teachers in staff_profiles, ~187 students -> about 13 per teacher).
   stats: [

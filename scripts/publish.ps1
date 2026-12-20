@@ -19,6 +19,10 @@
 #   * The deploy clone is fast-forwarded to GitHub main before mirroring.
 #   * A local `npm run build` must succeed and produce the key pages before anything is pushed.
 #   * Every git step is checked; "Pushed." is printed only when the push really succeeded.
+#   * scripts/page-dates.mjs records each page's last-changed date for the sitemap (src/data/page-dates.json).
+#   * After the build, scripts/check-seo.mjs must pass on out/ (canonicals, one H1, JSON-LD,
+#     breadcrumbs, banned claims, old WhatsApp number, sitemap vs files, llms-full.txt and .md mirrors).
+#   * After a successful push, IndexNow is told about every sitemap URL (a failure there only warns).
 #
 # Verify afterwards:
 #   gh run list --repo captkernel/kidsplanetkullu-website --limit 1
@@ -78,15 +82,25 @@ try {
   git merge -q --ff-only origin/main; Git-Ok "fast-forward to origin/main"
 } finally { Pop-Location }
 
+# Sitemap dates come from the source files here (git or file time); the CI checkout has neither.
+Push-Location $src
+try {
+  node scripts/page-dates.mjs
+  if ($LASTEXITCODE -ne 0) { throw "page-dates.mjs failed. Nothing was published." }
+} finally { Pop-Location }
+
 if (-not $SkipBuild) {
   Push-Location $src
   try {
     Write-Host "Test build (npm run build)..."
     npm run build
     if ($LASTEXITCODE -ne 0) { throw "Local build failed. Nothing was published." }
-    foreach ($p in "index.html", "links\index.html", "admissions\index.html", "admissions\apply\index.html", "parent\index.html", "contact\index.html") {
+    foreach ($p in "index.html", "links\index.html", "admissions\index.html", "admissions\apply\index.html", "parent\index.html", "contact\index.html", "fees\index.html", "photos\index.html", "careers\index.html", "llms-full.txt") {
       if (-not (Test-Path (Join-Path $src "out\$p"))) { throw "Build is missing out\$p. Nothing was published." }
     }
+    Write-Host "SEO checks (scripts/check-seo.mjs)..."
+    node scripts/check-seo.mjs
+    if ($LASTEXITCODE -ne 0) { throw "SEO checks failed (see FAIL lines above). Nothing was published." }
   } finally { Pop-Location }
 }
 
@@ -118,3 +132,21 @@ try {
   Set-Content -Path $baseFile -Value $head -Encoding ascii
   Write-Host "Pushed $($head.Substring(0,7)). Deploy runs on GitHub Actions; check with: gh run list --repo captkernel/kidsplanetkullu-website --limit 1"
 } finally { Pop-Location }
+
+# Tell Bing / IndexNow which pages changed. Paths come from the sitemap just built here (the live
+# one is still the old site until the deploy finishes). A failure only warns: the site is already pushed.
+# Note: with -SkipBuild the local out\sitemap.xml may be stale.
+try {
+  $indexnow = "C:\Claude\KidsPlanet\website-analytics\local\indexnow.mjs"
+  $sitemap = Join-Path $src "out\sitemap.xml"
+  if ((Test-Path $indexnow) -and (Test-Path $sitemap)) {
+    $paths = @([regex]::Matches((Get-Content $sitemap -Raw), "<loc>https://kidsplanetkullu\.com([^<]*)</loc>") | ForEach-Object { $_.Groups[1].Value })
+    $paths += "/llms.txt", "/llms-full.txt"
+    node $indexnow @paths
+    if ($LASTEXITCODE -ne 0) { Write-Warning "IndexNow submission failed (exit $LASTEXITCODE). The site is published; run it again later: node $indexnow" }
+  } else {
+    Write-Warning "IndexNow skipped: $indexnow or $sitemap not found."
+  }
+} catch {
+  Write-Warning "IndexNow submission failed: $($_.Exception.Message). The site is published."
+}

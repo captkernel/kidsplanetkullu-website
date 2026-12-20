@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SCHOOL } from "@/lib/constants";
 import { mailHref, telHref } from "@/lib/links";
 import { VisitControls } from "@/components/VisitChoice";
 
+const DESCRIPTION =
+  "What Kids Planet School, Kullu collects when you enquire or apply online, why, who sees it, how long it is kept, and how to have it corrected or deleted.";
 export const metadata: Metadata = pageMetadata({
   path: "/privacy/",
   title: "How we look after your details",
-  description:
-    "What Kids Planet School, Kullu collects when you enquire or apply online, why, who sees it, how long it is kept, and how to have it corrected or deleted.",
+  description: DESCRIPTION,
 });
 
 const ROWS: [string, string][] = [
@@ -71,11 +74,13 @@ const ROWS: [string, string][] = [
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ path: "/privacy/", name: "How we look after your details | Kids Planet School, Kullu", description: DESCRIPTION })} />
       <PageHero
         eyebrow="Privacy"
         title="How we look after your details."
         intro="When you enquire or apply online you are trusting us with information about your child. This is exactly what we do with it."
       />
+      <Breadcrumbs trail={[{ name: "Privacy", path: "/privacy/" }]} />
       <Section tone="canvas" className="!py-12 md:!py-16">
         <dl className="max-w-3xl divide-y divide-line">
           {ROWS.map(([k, v]) => (

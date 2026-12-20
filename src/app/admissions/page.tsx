@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { AdmissionsNotice } from "@/components/AdmissionsNotice";
 import Link from "next/link";
 import { Phone, CalendarDays, FileCheck, ShieldCheck } from "lucide-react";
 
@@ -14,17 +17,21 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { SCHOOL } from "@/lib/constants";
 import { telHref } from "@/lib/links";
 
+const DESCRIPTION =
+  "Admissions open for 2027-28 at Kids Planet School, Dhalpur, Kullu. Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+. Call 94180 23454.";
 export const metadata: Metadata = pageMetadata({
   path: "/admissions/",
   title: "Admissions 2027-28",
-  description:
-    "Admissions open for 2027-28 at Kids Planet School, Dhalpur, Kullu. Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+. Walk in, or call 94180 23454.",
+  description: DESCRIPTION,
 });
 
 import {
   FEES,
   FEES_SESSION,
-  FEE_NOTE,
+  FEE_STATUS,
+  FEE_STATUS_SHORT,
+  YEAR_TOTAL_LABEL,
+  VISIT_LINE,
   yearTotal,
   inr,
   AGES,
@@ -71,7 +78,7 @@ const FAQ: { q: string; a: string }[] = [
     q: "What are the fees?",
     a:
       FEES.length > 0
-        ? `For the current session (${FEES_SESSION}) the total for the year is ${FEES.map((f) => `${inr(yearTotal(f))} for ${f.stage}`).join(", ")}, plus a one-time registration for new admissions. The full breakdown is in the table above, and any change for 2027-28 will be shown there.`
+        ? `${FEE_STATUS_SHORT} The yearly total (annual charge and four quarters of tuition) is ${FEES.map((f) => `${inr(yearTotal(f))} for ${f.stage}`).join(", ")}. New admissions also pay a one-time registration. The full fee structure is at kidsplanetkullu.com/fees/.`
         : "Fees are set by stage. Call or visit and the office will walk you through the breakdown for your child's class.",
   },
   {
@@ -80,7 +87,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Do I need an appointment to see the school?",
-    a: `No. Walk in on any working day (${SCHOOL.timings.weekday}, ${SCHOOL.timings.saturday}), or send the form below with a time that suits you and the office will confirm it.`,
+    a: `${VISIT_LINE} You can also send the form below with a time that suits you and the office will confirm it.`,
   },
   {
     q: "Which documents will I need?",
@@ -99,6 +106,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function AdmissionsPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ path: "/admissions/", name: "Admissions 2027-28 | Kids Planet School, Kullu", description: DESCRIPTION })} />
       <PageHero
         eyebrow={`Admissions open for the ${SCHOOL.admissionsSession} session`}
         title={
@@ -120,7 +128,9 @@ export default function AdmissionsPage() {
             Call {SCHOOL.phoneDisplay}
           </Button>
         </div>
+        <AdmissionsNotice className="mt-6 max-w-2xl" />
       </PageHero>
+      <Breadcrumbs trail={[{ name: "Admissions", path: "/admissions/" }]} />
 
       {/* Steps: Enquire, Visit, Apply. Editorial stagger so the row is not a
           flat three-equal trio. */}
@@ -182,7 +192,7 @@ export default function AdmissionsPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/campus/courtyard-activities.jpg"
-                alt="Children playing in the supervised, gated courtyard at Kids Planet"
+                alt="Teachers and young children together in the gated courtyard of Kids Planet School, Dhalpur, Kullu"
                 className="aspect-[4/3] h-full w-full object-cover"
               />
             </div>
@@ -229,31 +239,26 @@ export default function AdmissionsPage() {
                 Fees, session {FEES_SESSION}
               </h3>
               {FEES.length > 0 ? (
-                <div className="mt-5 overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-line text-ink-soft">
-                        <th className="py-2 pr-4 font-semibold">Stage</th>
-                        <th className="py-2 pr-4 font-semibold">Registration (once)</th>
-                        <th className="py-2 pr-4 font-semibold">Annual charges</th>
-                        <th className="py-2 pr-4 font-semibold">Tuition per quarter</th>
-                        <th className="py-2 font-semibold">Total for the year</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {FEES.map((f) => (
-                        <tr key={f.stage} className="border-b border-line/60">
-                          <td className="py-2.5 pr-4 font-medium text-ink">{f.stage}</td>
-                          <td className="py-2.5 pr-4">{inr(f.admission)}</td>
-                          <td className="py-2.5 pr-4">{inr(f.annual)}</td>
-                          <td className="py-2.5 pr-4">{inr(f.quarter)}</td>
-                          <td className="py-2.5 font-medium text-ink">{inr(yearTotal(f))}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  {FEE_NOTE && <p className="mt-3 text-sm text-ink-soft">{FEE_NOTE}</p>}
-                </div>
+                <>
+                  <p className="mt-4 text-sm leading-relaxed text-ink-soft">{FEE_STATUS}</p>
+                  <ul className="mt-4 divide-y divide-line/70 border-y border-line/70 text-sm">
+                    {FEES.map((f) => (
+                      <li key={f.stage} className="flex items-baseline justify-between gap-4 py-2.5">
+                        <span className="font-medium text-ink">{f.stage}</span>
+                        <span className="text-right tabular-nums text-ink">
+                          {inr(yearTotal(f))}
+                          <span className="block text-xs text-ink-soft">a year</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-xs leading-relaxed text-ink-soft">
+                    {YEAR_TOTAL_LABEL}. New admissions also pay a one-time registration.
+                  </p>
+                  <Button href="/fees/" size="md" className="mt-5">
+                    See the full fee structure
+                  </Button>
+                </>
               ) : (
                 <p className="mt-4 leading-relaxed text-ink-soft">
                   Fees are set by stage, from Pre-Nursery to Class 8. Call or
@@ -261,7 +266,7 @@ export default function AdmissionsPage() {
                   for your child&rsquo;s class.
                 </p>
               )}
-              <Button href={telHref} external variant="secondary" size="md" className="mt-6">
+              <Button href={telHref} external variant="secondary" size="md" className="mt-3 sm:ml-3">
                 Ask about fees
               </Button>
             </Card>
@@ -286,7 +291,7 @@ export default function AdmissionsPage() {
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">{AGE_NOTE}</p>
               <ul className="mt-5 space-y-2 leading-relaxed text-ink-soft">
                 <li>Admissions for {SCHOOL.admissionsYear} are open now, from Pre-Nursery to Class 8.</li>
-                <li>Walk in on any working day. No appointment needed.</li>
+                <li>{VISIT_LINE}</li>
                 <li>{SESSION_START}</li>
                 <li>English medium.</li>
                 <li>
@@ -309,7 +314,7 @@ export default function AdmissionsPage() {
                 </li>
               </ul>
               <ul className="mt-5 space-y-1 text-sm text-ink">
-                <li>Office hours: {SCHOOL.timings.weekday}</li>
+                <li>Office hours (term time): {SCHOOL.timings.weekday}</li>
                 <li>{SCHOOL.timings.saturday}</li>
               </ul>
             </Card>
@@ -331,10 +336,9 @@ export default function AdmissionsPage() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
               Share a few details and a time that suits you, and the office
-              will confirm your visit, usually within one working day. You are
-              also welcome to simply walk in on any working day. Prefer to
-              talk? Call {SCHOOL.phoneDisplay} during office hours, or message
-              us on WhatsApp any time.
+              will confirm your visit, usually within one working day.{" "}
+              {VISIT_LINE} Prefer to talk? Call {SCHOOL.phoneDisplay} during
+              office hours, or WhatsApp {SCHOOL.whatsappDisplay} any time.
             </p>
             <p className="mt-6 font-display text-xl italic text-primary">
               Come and see an ordinary morning here. It says more than we can.
@@ -364,8 +368,8 @@ export default function AdmissionsPage() {
               Admissions, answered.
             </h2>
             <p className="mt-5 leading-relaxed text-ink-soft">
-              Anything else? Call {SCHOOL.phoneDisplay} or message us on
-              WhatsApp, and the office will help.
+              Anything else? Call {SCHOOL.phoneDisplay} or WhatsApp{" "}
+              {SCHOOL.whatsappDisplay}, and the office will help.
             </p>
             <Link
               href="/admissions/faq/"

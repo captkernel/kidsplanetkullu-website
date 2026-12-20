@@ -1,20 +1,70 @@
 // Admissions facts shared by /admissions/ and /admissions/faq/, so the two pages can never
 // disagree. Change a fact here, once.
 
-// Amounts in rupees, from the school's fee sheet for 2026-27 (K:\2026-27\04 Finance\Fee Structure),
-// confirmed by the Vice Principal on 23 Nov 2026. Tuition is billed per QUARTER, four times a year.
-// Leave FEES empty to show the "ask the office" text instead. Update here when 2027-28 is fixed
-// (and change FEES_SESSION).
+// ---- Fees: ONE fee state drives every fee message on the site (/fees/, /admissions/#fees, the
+// FAQ, /preschool/, llms.txt by hand). Amounts in rupees, from the school's fee sheet for 2026-27
+// (K:\2026-27\04 Finance\Fee Structure), confirmed by the Vice Principal on 23 Nov 2026.
+// Tuition is billed per QUARTER, four times a year. No 2027-28 figures exist yet (Karan, 20 Dec 2026).
+// When 2027-28 is fixed: change the amounts, FEES_SESSION and set NEXT_FEES_ANNOUNCED = true.
+// Do NOT add a sibling concession here: it is not approved for publication.
 export const FEES: { stage: string; admission: number; annual: number; quarter: number }[] = [
   { stage: "Pre-Nursery to UKG", admission: 12000, annual: 14000, quarter: 6600 },
   { stage: "Class 1 to 5", admission: 10000, annual: 14000, quarter: 7000 },
   { stage: "Class 6 to 8", admission: 10000, annual: 14000, quarter: 8500 },
 ];
 export const FEES_SESSION = "2026-27";
-export const FEE_NOTE =
-  "These are the fees for the current session. Registration is paid once, by new admissions only. Annual charges are paid in two halves and tuition in four instalments through the year. Any change for 2027-28 will be shown here.";
+export const NEXT_FEES_SESSION = "2027-28";
+export const NEXT_FEES_ANNOUNCED: boolean = false;
+export const TUITION_DUE = ["10 March", "10 June", "10 September", "10 November"];
+export const FEES_PDF = "/fees/kids-planet-fees-2026-27.pdf";
+/** Yearly total: annual charge plus four quarters of tuition. */
 export const yearTotal = (f: { annual: number; quarter: number }) => f.annual + f.quarter * 4;
+/** First year for a new admission: the yearly total plus the one-time registration. */
+export const firstYearTotal = (f: { admission: number; annual: number; quarter: number }) => yearTotal(f) + f.admission;
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+export const YEAR_TOTAL_LABEL = "Yearly total (annual charge + 4 quarters)";
+export const FIRST_YEAR_LABEL = "First year for a new admission (adds the one-time registration)";
+/** The one line every page uses to say which year's fees these are. */
+export const FEE_STATUS_LEAD = `These are the ${FEES_SESSION} fees.`;
+export const FEE_STATUS_NEXT = NEXT_FEES_ANNOUNCED
+  ? ""
+  : `Fees for ${NEXT_FEES_SESSION} will be announced here; call 94180 23454 to ask.`;
+export const FEE_STATUS = `${FEE_STATUS_LEAD}${FEE_STATUS_NEXT ? " " + FEE_STATUS_NEXT : ""}`;
+/** Shorter form for tables and FAQ answers. */
+export const FEE_STATUS_SHORT = NEXT_FEES_ANNOUNCED
+  ? `Fees shown are for ${FEES_SESSION}.`
+  : `Fees for ${NEXT_FEES_SESSION} are not announced yet; these are the ${FEES_SESSION} fees.`;
+export const FEE_NOTE =
+  "Registration is paid once, by new admissions only. The annual charge is paid in two halves. Tuition is paid every quarter, four times a year.";
+
+// ---- Board. Owner decision (Karan, 20 Dec 2026): Kids Planet follows the HPBOSE syllabus for
+// Classes 1 to 8. Say exactly that. Do NOT say the school is affiliated to or recognised by any
+// board: the recognition renewal status is unconfirmed. Pre-school (Pre-Nursery to UKG) is
+// play-based; claim no board for it.
+export const BOARD_LINE = "Kids Planet follows the HPBOSE syllabus for Classes 1 to 8.";
+export const BOARD_EXPANDED = "HPBOSE is the Himachal Pradesh Board of School Education.";
+export const BOARD_SHORT = "Follows the HPBOSE syllabus for Classes 1 to 8";
+export const PRESCHOOL_APPROACH = "Pre-Nursery to UKG is play-based.";
+
+// ---- Winter break. A static export cannot change itself on a date, so this is a flag.
+// Switch WINTER_BREAK off on 8 Feb 2027 (Classes 1-8 return) / adjust on 8 Mar (Pre-Nursery to UKG
+// return). Owner decision (Karan, 20 Dec 2026): the numbers do NOT change in winter. Calls: 94180 23454;
+// WhatsApp: 80916 92099 (its own number since 20 Dec 2026).
+export const WINTER_BREAK: boolean = true;
+export const WINTER_TITLE = "Winter break";
+export const WINTER_DATES =
+  "Classes 1 to 8 are on winter break from Sunday 27 December 2026 and return on Monday 8 February 2027. Pre-Nursery to UKG return on Monday 8 March 2027.";
+export const WINTER_CONTACT =
+  "Call 94180 23454 or WhatsApp 80916 92099 at any time during the break to ask questions or arrange a visit. Walk-ins resume when school reopens.";
+
+/** How to visit, said once for the whole site. Follows the winter flag. */
+export const VISIT_LINE = WINTER_BREAK
+  ? "During the winter break, call 94180 23454 or WhatsApp 80916 92099 to arrange a visit. Walk-ins resume when school reopens on 8 February 2027."
+  : "Walk in on any working day. No appointment needed.";
+/** Very short form for "at a glance" tables. */
+export const VISIT_SHORT = WINTER_BREAK
+  ? "Call 94180 23454 or WhatsApp 80916 92099 to arrange a visit during the winter break; walk-ins resume on 8 February 2027"
+  : "Any working day, no appointment";
 
 // From 01-strategy/CLAIMS-SHEET.md (school policy).
 export const AGES: [string, string][] = [
@@ -30,7 +80,7 @@ export const AGE_NOTE =
   "For Nursery to Class 1, the age is counted on 30 September 2027, as the Himachal Education Department requires. A child may join from the first day of the session if the birthday falls by then.";
 
 export const SESSION_START =
-  "The new session begins in February for Classes 1 to 8, and in March for the kindergarten classes, Pre-Nursery to UKG.";
+  "The 2027-28 session begins on Monday 8 February 2027 for Classes 1 to 8, and on Monday 8 March 2027 for Pre-Nursery to UKG.";
 
 export const DOCUMENTS =
   "Your child's birth certificate and a recent photo, and the last report card or transfer certificate if your child has been to school before.";

@@ -11,8 +11,11 @@ const explore = [
   { href: "/admissions", label: "Admissions" },
   { href: "/admissions/apply", label: "Apply Online" },
   { href: "/admissions/faq/", label: "Admissions FAQ" },
+  { href: "/fees/", label: "Fees" },
+  { href: "/photos/", label: "Photos" },
   { href: "/faculty", label: "Our Faculty" },
   { href: "/contact", label: "Contact" },
+  { href: "/careers/", label: "Careers" },
   { href: "/parent", label: "Parent Sign In" },
   { href: "/privacy", label: "Privacy" },
 ];
@@ -107,7 +110,7 @@ export function Footer() {
                   className="flex items-center gap-2.5 hover:text-gold-soft"
                 >
                   <MessageCircle size={17} strokeWidth={1.75} className="shrink-0 text-gold-soft" />
-                  Message on WhatsApp
+                  WhatsApp {SCHOOL.whatsappDisplay}
                 </a>
               </li>
             </ul>
@@ -115,7 +118,7 @@ export function Footer() {
 
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-canvas/60">
-              Office Hours
+              Office Hours <span className="normal-case tracking-normal">(term time)</span>
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-canvas/80">
               <li className="flex gap-2.5">

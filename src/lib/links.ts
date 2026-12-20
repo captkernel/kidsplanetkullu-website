@@ -5,6 +5,9 @@ export const PRIMARY_NAV = [
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
   { href: "/admissions", label: "Admissions" },
+  // Desktop header shows Fees from 1280px only (it pushed "Book a Visit" off a 1024px screen);
+  // the phone menu always shows it.
+  { href: "/fees/", label: "Fees", wideOnly: true },
   { href: "/faculty", label: "Faculty" },
   { href: "/contact", label: "Contact" },
 ] as const;

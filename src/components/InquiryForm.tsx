@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 import { telHref, whatsappHref } from "@/lib/links";
 import { SCHOOL } from "@/lib/constants";
 import { track } from "@/lib/track";
 import Link from "next/link";
-import { admissionsOnline, api, CLASSES, visitSource } from "@/lib/admissions";
+import { admissionsOnline, api, ApiError, CLASSES, visitSource } from "@/lib/admissions";
 import { HumanCheck } from "@/components/admissions/HumanCheck";
 
 // When a family would like to come. Kept to the office hours shown across the site.
@@ -25,8 +25,15 @@ function cleanPhone(raw: string): string | null {
   return /^[6-9]\d{9}$/.test(d) ? d : null;
 }
 
-// Static-export friendly: no backend. On submit we compose a WhatsApp message
-// (the school's real, monitored channel) so the enquiry actually reaches them.
+// Static-export friendly. On submit we (1) open WhatsApp with the message ready, synchronously in
+// the click, so phone pop-up blockers allow it, and (2) when the admissions backend is on, save the
+// enquiry for the office. The two are reported separately: "opened in WhatsApp" is not "saved by
+// the school". Analytics: <kind>_attempt first, then <kind>_saved or <kind>_save_failed (status
+// code only, never personal data). The legacy enquiry_submit / visit_request event still fires on
+// each attempt so the kp-pulse dashboard keeps counting.
+type SaveState = "idle" | "saving" | "saved" | "failed";
+type Payload = { parent_name: string; phone: string; class_sought: string; message: string; source: string };
+
 export function InquiryForm() {
   const [values, setValues] = useState({
     parent: "",
@@ -37,15 +44,45 @@ export function InquiryForm() {
   const [error, setError] = useState<string | null>(null);
   // The WhatsApp text that was opened, kept so the parent can reopen it if WhatsApp did not start.
   const [sent, setSent] = useState<string | null>(null);
+  const [save, setSave] = useState<SaveState>("idle");
   const [human, setHuman] = useState<string | null>(null);
   const [round, setRound] = useState(0);
+  // What was last saved, and what is waiting for a retry. A re-send of the same details is not
+  // saved twice; a retry sends exactly the payload that failed.
+  const savedKey = useRef<string | null>(null);
+  const pending = useRef<{ payload: Payload; kind: string } | null>(null);
+  const busy = useRef(false);
 
   const set = (k: keyof typeof values) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => setValues((v) => ({ ...v, [k]: e.target.value }));
+  ) => {
+    setValues((v) => ({ ...v, [k]: e.target.value }));
+    if (save === "failed") setSave("idle");
+  };
+
+  const saveEnquiry = async (payload: Payload, kind: string) => {
+    if (busy.current) return;
+    busy.current = true;
+    pending.current = { payload, kind };
+    setSave("saving");
+    try {
+      await api("POST", "/api/enquiry", { body: { ...payload, ts: human } });
+      savedKey.current = JSON.stringify(payload);
+      pending.current = null;
+      setSave("saved");
+      track(`${kind}_saved`, payload.class_sought || "class not given");
+    } catch (err) {
+      setSave("failed");
+      track(`${kind}_save_failed`, err instanceof ApiError ? String(err.status) : "error");
+    } finally {
+      busy.current = false;
+      setRound((n) => n + 1); // a human-check token works once
+    }
+  };
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy.current) return;
     if (!values.parent.trim() || !values.phone.trim()) {
       setError("Please add your name and a phone number so we can reach you.");
       return;
@@ -57,6 +94,7 @@ export function InquiryForm() {
     }
     setError(null);
     const wantsVisit = values.visit !== "" && !values.visit.startsWith("Not sure");
+    const kind = wantsVisit ? "visit_request" : "enquiry";
     const visitLine = wantsVisit ? `Preferred visit time: ${values.visit}` : "";
     const lines = [
       wantsVisit
@@ -67,25 +105,31 @@ export function InquiryForm() {
       values.childClass ? `Class of interest: ${values.childClass}` : "",
       visitLine,
     ].filter(Boolean);
-    track(wantsVisit ? "visit_request" : "enquiry_submit", values.childClass || "class not given");
-    // Record it for the office too, so the enquiry is not lost if WhatsApp is never sent.
-    if (admissionsOnline) {
-      api("POST", "/api/enquiry", {
-        body: {
-          parent_name: values.parent.trim(),
-          phone,
-          class_sought: values.childClass,
-          // The visit time rides in the message so the office sees it without a server change.
-          message: visitLine,
-          source: visitSource(),
-          ts: human,
-        },
-      }).catch(() => {});
-      setRound((n) => n + 1); // a human-check token works once
-    }
+    const classLabel = values.childClass || "class not given";
+    track(`${kind}_attempt`, classLabel);
+    track(wantsVisit ? "visit_request" : "enquiry_submit", classLabel);
+
+    // WhatsApp first, synchronously inside the click: after an await a phone blocks the pop-up.
     const text = lines.join("\n");
     setSent(text);
     window.open(whatsappHref(text), "_blank", "noopener,noreferrer");
+
+    if (admissionsOnline) {
+      const payload: Payload = {
+        parent_name: values.parent.trim(),
+        phone,
+        class_sought: values.childClass,
+        // The visit time rides in the message so the office sees it without a server change.
+        message: visitLine,
+        source: visitSource(),
+      };
+      if (savedKey.current === JSON.stringify(payload)) return; // already saved, do not save twice
+      void saveEnquiry(payload, kind);
+    }
+  };
+
+  const retry = () => {
+    if (pending.current) void saveEnquiry(pending.current.payload, pending.current.kind);
   };
 
   const field =
@@ -179,30 +223,70 @@ export function InquiryForm() {
         </p>
       )}
 
-      {sent && !error && (
-        <p role="status" className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm leading-relaxed text-ink">
-          Thank you. WhatsApp should now be open with your message ready, so please press Send there.
-          If it did not open,{" "}
-          <a
-            href={whatsappHref(sent)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-primary underline underline-offset-4"
-          >
-            open WhatsApp again
-          </a>{" "}
-          or call{" "}
-          <a href={telHref} className="font-semibold text-primary underline underline-offset-4">
-            {SCHOOL.phoneDisplay}
-          </a>
-          .
-        </p>
+      {save === "failed" && (
+        <div role="alert" className="rounded-xl border border-gold bg-gold/10 p-4 text-sm leading-relaxed text-ink">
+          <p className="font-semibold">Your details did not reach the school office.</p>
+          <p className="mt-1">
+            {sent ? "WhatsApp may still have opened with your message: if you pressed Send there, the office has it. " : ""}
+            Please try again, or call or WhatsApp the office directly.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={retry}
+              className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-canvas hover:bg-primary-deep"
+            >
+              Try again
+            </button>
+            <a href={telHref} className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary">
+              <Phone size={15} strokeWidth={1.75} /> Call {SCHOOL.phoneDisplay}
+            </a>
+            <a
+              href={whatsappHref(sent ?? undefined)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary"
+            >
+              <MessageCircle size={15} strokeWidth={1.75} /> WhatsApp {SCHOOL.whatsappDisplay}
+            </a>
+          </div>
+        </div>
+      )}
+
+      {sent && !error && save !== "failed" && (
+        <div role="status" className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm leading-relaxed text-ink">
+          <p>
+            <strong className="font-semibold">Your message is ready in WhatsApp.</strong> Please press Send there.
+            If WhatsApp did not open,{" "}
+            <a
+              href={whatsappHref(sent)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              open WhatsApp again
+            </a>{" "}
+            or call{" "}
+            <a href={telHref} className="font-semibold text-primary underline underline-offset-4">
+              {SCHOOL.phoneDisplay}
+            </a>
+            .
+          </p>
+          {save === "saving" && <p className="mt-2 text-ink-soft">Saving your details for the school office…</p>}
+          {save === "saved" && (
+            <p className="mt-2">
+              <strong className="font-semibold">Saved by the school.</strong> The office has your details and will
+              call you back, even if the WhatsApp message is not sent.
+            </p>
+          )}
+        </div>
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-canvas transition-colors hover:bg-primary-deep active:scale-[0.98]"
+          disabled={save === "saving"}
+          className="inline-flex disabled:cursor-wait disabled:opacity-70 items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-canvas transition-colors hover:bg-primary-deep active:scale-[0.98]"
         >
           <MessageCircle size={18} strokeWidth={1.75} />
           Send on WhatsApp

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd, SITE_URL } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import Link from "next/link";
+import { BOARD_LINE, PRESCHOOL_APPROACH } from "@/lib/admissionsFacts";
 import { Check, Heart, Compass, ShieldCheck, Sprout } from "lucide-react";
 
 import { PageHero } from "@/components/PageHero";
@@ -15,11 +19,12 @@ import programs from "@/content/programs.json";
 // dash tell can reach the page.
 const toRange = (s: string) => s.replace(/\s*[—–]\s*/g, " to ");
 
+const DESCRIPTION =
+  "Pre-Nursery to Class 8 at Kids Planet School, Kullu: early years, primary and middle school, built on character, curiosity and confidence.";
 export const metadata: Metadata = pageMetadata({
   path: "/programs/",
   title: "Programs: Pre-Nursery to Class 8",
-  description:
-    "Pre-Nursery to Class 8 at Kids Planet School, Kullu: early years, primary and middle school, built on character, curiosity and confidence.",
+  description: DESCRIPTION,
 });
 
 // Group the flat program list into three stages, each an id-anchored section.
@@ -31,6 +36,7 @@ const STAGES = [
     overview:
       "The first years are about wonder, not worksheets. Children build language, confidence, and social habits through play, sound, and story, so that formal school later feels like a natural next step.",
     image: "/images/classroom/colorful-preschool.jpg",
+    alt: "Kindergarten children in yellow uniforms at their desks in a bright, decorated classroom at Kids Planet, Kullu",
     ids: ["pre-nursery", "nursery", "lkg", "ukg"],
   },
   {
@@ -40,6 +46,7 @@ const STAGES = [
     overview:
       "The foundation years, taught for understanding rather than rote. English-medium teaching, science that gets explored, and value education woven through the ordinary day.",
     image: "/images/classroom/students-in-class.jpg",
+    alt: "Children at their desks during a lesson in a Kids Planet classroom, Kullu",
     ids: ["primary-lower", "primary-upper"],
   },
   {
@@ -49,6 +56,7 @@ const STAGES = [
     overview:
       "Real depth in science and mathematics, project work, and the first taste of leadership. Children leave well prepared and confident for whatever secondary school they choose.",
     image: "/images/activities/science-exhibition.jpg",
+    alt: "Science and craft models set out on a table for an exhibition at Kids Planet, Kullu",
     ids: ["middle"],
   },
 ];
@@ -81,6 +89,28 @@ const VALUES = [
 export default function ProgramsPage() {
   return (
     <>
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/programs/",
+          type: "CollectionPage",
+          name: "Programs: Pre-Nursery to Class 8 | Kids Planet School, Kullu",
+          description: DESCRIPTION,
+          extra: {
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: [
+                ...STAGES.map((st, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  name: `${st.label}: ${st.range}`,
+                  url: `${SITE_URL}/programs/#${st.id}`,
+                })),
+                { "@type": "ListItem", position: STAGES.length + 1, name: "Pre-school in Kullu: Pre-Nursery to UKG", url: `${SITE_URL}/preschool/` },
+              ],
+            },
+          },
+        })}
+      />
       <PageHero
         eyebrow="How we learn"
         title={
@@ -90,7 +120,15 @@ export default function ProgramsPage() {
           </>
         }
         intro="Kids Planet carries a child from the first day of Pre-Nursery to a confident Class 8, one stage flowing into the next with no jolt in between. Here is how each one works."
-      />
+      >
+        <p className="max-w-2xl leading-relaxed text-ink-soft">
+          {BOARD_LINE} {PRESCHOOL_APPROACH} English medium throughout.{" "}
+          <Link href="/preschool/" className="font-semibold text-primary underline underline-offset-4">
+            More on the pre-school years
+          </Link>
+        </p>
+      </PageHero>
+      <Breadcrumbs trail={[{ name: "Programs", path: "/programs/" }]} />
 
       {/* What guides every stage. Foundation-years framing that echoes the
           homepage: character, curiosity, confidence, well-rounded growth. */}
@@ -157,7 +195,7 @@ export default function ProgramsPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={stage.image}
-                  alt={`${stage.label} at Kids Planet`}
+                  alt={stage.alt}
                   className="aspect-[4/3] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
                 <span className="absolute bottom-3 right-3 rounded-full bg-canvas/95 px-3.5 py-1.5 text-sm font-semibold text-primary shadow">

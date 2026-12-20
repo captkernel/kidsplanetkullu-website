@@ -27,6 +27,8 @@ import { SCHOOL } from "@/lib/constants";
 import { whatsappHref } from "@/lib/links";
 import { clean } from "@/lib/text";
 import { getSchoolJsonLd, jsonLdHtml } from "@/lib/metadata";
+import { AdmissionsNotice } from "@/components/AdmissionsNotice";
+import { VISIT_LINE } from "@/lib/admissionsFacts";
 
 import announcements from "@/content/announcements.json";
 
@@ -99,7 +101,7 @@ const STAGES = [
     range: "Pre-Nursery to UKG, ages 2 to 6",
     body: "Play, sound, and story build the first love of learning, long before worksheets.",
     image: "/images/classroom/colorful-preschool.jpg",
-    href: "/programs#early-years",
+    href: "/preschool/",
   },
   {
     label: "Primary",
@@ -150,8 +152,8 @@ const TRUST_FACTS = [
   },
   {
     icon: Users,
-    title: "Small classes",
-    body: "Thirteen children to every teacher, so no one slips quietly to the back.",
+    title: "13 children per teacher",
+    body: "About thirteen children to every teacher across the school, so no one slips quietly to the back.",
   },
   {
     icon: Compass,
@@ -170,8 +172,31 @@ const recentNews = [...announcements]
   .filter((a) => a.type === "event" || a.type === "general")
   .slice(0, 3);
 
-// Title/description/OG come from the root layout; each page sets its own canonical.
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// Description/OG come from the root layout. title.absolute skips the layout's
+// "| Kids Planet School, Kullu" template, which would otherwise double the school name.
+const HOME_TITLE = "Kids Planet School Kullu | English-Medium School in Dhalpur";
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Kids Planet School, Kullu",
+    title: HOME_TITLE,
+    description:
+      "A Pre-Nursery to Class 8 school in the Kullu Valley since 2010, with about thirteen children to every teacher across the school. Admissions open for 2027-28.",
+    url: "/",
+    locale: "en_IN",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Kids Planet School crest, Dhalpur, Kullu: Explore & Excel, since 2010" }],
+  },
+};
+
+// Small practical links under the hero: what a parent looks for first.
+const QUICK_LINKS = [
+  { href: "/admissions/faq/#age", label: "Admission ages" },
+  { href: "/fees/", label: "Fees" },
+  { href: "/photos/", label: "Photos" },
+  { href: "/admissions/#visit", label: "Plan a visit" },
+];
 
 export default function HomePage() {
   return (
@@ -211,7 +236,7 @@ export default function HomePage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/kp-logo-nocircles-400.png"
-                alt="Kids Planet"
+                alt="Kids Planet School crest"
                 width={112}
                 height={112}
                 className="h-28 w-auto object-contain sm:h-40 lg:h-48"
@@ -226,12 +251,18 @@ export default function HomePage() {
               className="mt-4 font-display font-medium leading-[1.1] text-canvas"
               style={{ fontSize: "clamp(1.85rem, 4vw, 2.65rem)" }}
             >
-              A valley school where children
-              <br className="hidden sm:block" /> learn to{" "}
-              <em className="italic text-gold-soft">explore and excel.</em>
+              Kids Planet School,
+              <br /> Dhalpur, Kullu
             </h1>
             <p
-              className="mt-5 max-w-lg leading-relaxed text-canvas/85"
+              className="mt-3 font-display leading-snug text-canvas"
+              style={{ fontSize: "clamp(1.15rem, 2.4vw, 1.5rem)" }}
+            >
+              A valley school where children learn to{" "}
+              <em className="italic text-gold-soft">explore and excel.</em>
+            </p>
+            <p
+              className="mt-4 max-w-lg leading-relaxed text-canvas/85"
               style={{ fontSize: "clamp(1rem, 2vw, 1.15rem)" }}
             >
               An English-medium, Pre-Nursery to Class 8 school in Dhalpur, Kullu,
@@ -258,6 +289,19 @@ export default function HomePage() {
             >
               Or apply online, in about five minutes <ArrowRight size={15} strokeWidth={2} />
             </Link>
+            <AdmissionsNotice tone="dark" className="mt-5 max-w-lg" />
+            <nav aria-label="Quick links" className="mt-4">
+              <ul className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-canvas/90">
+                {QUICK_LINKS.map((l, i) => (
+                  <li key={l.href} className="flex items-center gap-1">
+                    {i > 0 && <span aria-hidden className="px-1 text-gold-soft">·</span>}
+                    <Link href={l.href} className="underline decoration-canvas/40 underline-offset-4 hover:text-gold-soft">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             </div>
           </div>
         </Container>
@@ -390,7 +434,7 @@ export default function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/campus/courtyard-activities.jpg"
-                  alt="Children playing in the supervised, gated courtyard at Kids Planet"
+                  alt="Teachers and young children together in the gated courtyard of Kids Planet School, Dhalpur, Kullu"
                   className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto"
                 />
               </div>
@@ -472,7 +516,7 @@ export default function HomePage() {
                   <span className="font-display text-lg font-semibold">
                     {SCHOOL.justdialRating} out of 5
                   </span>{" "}
-                  <span className="text-ink-soft">rated by parents on JustDial</span>
+                  <span className="text-ink-soft">on Justdial ({SCHOOL.justdialCount} ratings)</span>
                 </span>
               </a>
             </FadeIn>
@@ -514,7 +558,7 @@ export default function HomePage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/gallery/teacher-nurturing.jpg"
-                  alt="A teacher caring for young children on the Kids Planet campus in Dhalpur"
+                  alt="A teacher putting a welcome tilak on a young child's forehead on the Kids Planet campus in Dhalpur, Kullu"
                   width={1600}
                   height={1205}
                   loading="lazy"
@@ -571,8 +615,8 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl leading-relaxed text-ink-soft"
               style={{ fontSize: "clamp(0.95rem, 2.2vw, 1.125rem)" }}
             >
-              We would rather you heard it from the families than from us. Read
-              how parents rate us, follow the everyday life of the school, then
+              We would rather you heard it from the families than from us. See
+              our rating on Justdial, follow the everyday life of the school, then
               come walk the campus and ask them yourself.
             </p>
           </FadeIn>
@@ -597,10 +641,10 @@ export default function HomePage() {
                   {SCHOOL.justdialRating} out of 5
                 </p>
                 <p className="mt-1.5 text-[0.9rem] leading-snug text-ink-soft sm:text-base">
-                  How Kullu parents rate Kids Planet on JustDial.
+                  {SCHOOL.justdialRating} out of 5 on Justdial ({SCHOOL.justdialCount} ratings).
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                  See it on JustDial <ArrowRight size={15} strokeWidth={2} />
+                  See it on Justdial <ArrowRight size={15} strokeWidth={2} />
                 </span>
               </a>
             </FadeIn>
@@ -714,9 +758,9 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl leading-relaxed text-canvas/85"
               style={{ fontSize: "clamp(0.95rem, 2.2vw, 1.125rem)" }}
             >
-              Admissions are open from Pre-Nursery to Class 8. Walk in on any
-              working day, or book a visit to see the Dhalpur campus, meet the
-              teachers, and begin the admission.
+              Admissions are open from Pre-Nursery to Class 8. {VISIT_LINE} Book
+              a visit to see the Dhalpur campus, meet the teachers, and begin the
+              admission.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <MagneticButton href="/admissions#visit" size="lg">

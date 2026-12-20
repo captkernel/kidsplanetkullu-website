@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { AdmissionsNotice } from "@/components/AdmissionsNotice";
+import { WINTER_BREAK } from "@/lib/admissionsFacts";
 import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
 
 import { PageHero } from "@/components/PageHero";
@@ -12,11 +16,12 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { SCHOOL } from "@/lib/constants";
 import { whatsappHref, telHref, mailHref } from "@/lib/links";
 
+const DESCRIPTION =
+  "Kids Planet School, Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101. Call +91 94180 23454, WhatsApp +91 80916 92099 or email. Directions on Google Maps.";
 export const metadata: Metadata = pageMetadata({
   path: "/contact/",
   title: "Contact & Directions, Dhalpur",
-  description:
-    "Kids Planet School, Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101. Call +91 94180 23454, WhatsApp or email. Directions on Google Maps.",
+  description: DESCRIPTION,
 });
 
 const CONTACTS = [
@@ -36,7 +41,7 @@ const CONTACTS = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "Message the school office",
+    value: SCHOOL.whatsappDisplay,
     href: whatsappHref("Hello, I would like to know more about Kids Planet."),
     external: true,
   },
@@ -51,6 +56,7 @@ const CONTACTS = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ path: "/contact/", type: "ContactPage", name: "Contact & Directions, Dhalpur | Kids Planet School, Kullu", description: DESCRIPTION })} />
       <PageHero
         eyebrow="Get in touch"
         title={
@@ -60,7 +66,10 @@ export default function ContactPage() {
           </>
         }
         intro="The best way to know Kids Planet is to walk the campus, meet a teacher, and watch an ordinary day unfold. Reach us however suits you, and we will help you plan a visit."
-      />
+      >
+        <AdmissionsNotice className="max-w-2xl" />
+      </PageHero>
+      <Breadcrumbs trail={[{ name: "Contact", path: "/contact/" }]} />
 
       {/* Warm welcome + tie to place. Editorial split, one gold star accent. */}
       <Section tone="canvas">
@@ -70,7 +79,7 @@ export default function ContactPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/campus/building-exterior.jpg"
-                alt="The Kids Planet campus in Dhalpur, Kullu"
+                alt="The Kids Planet School building and paved courtyard in Gurubehar, Dhalpur, Kullu"
                 className="aspect-[4/3] h-full w-full object-cover"
               />
             </div>
@@ -84,6 +93,17 @@ export default function ContactPage() {
             <h2 className="mt-4 font-display text-3xl md:text-4xl">
               At the heart of the valley.
             </h2>
+            <p className="mt-5 rounded-xl border border-line bg-surface px-4 py-3 text-base text-ink">
+              <span className="font-semibold">Landmark:</span> {SCHOOL.landmark}, Kullu 175101.{" "}
+              <a
+                href={SCHOOL.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                Open in Google Maps
+              </a>
+            </p>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink-soft">
               <p>
                 You will find us at Gurubehar in Dhalpur, on the same ground
@@ -91,9 +111,10 @@ export default function ContactPage() {
                 easy place for families across Kullu town to reach.
               </p>
               <p>
-                Call during office hours, send a WhatsApp message any time, or
-                simply come by. A member of the office is always glad to show
-                you around and answer whatever is on your mind.
+                Call during office hours, send a WhatsApp message any time
+                {WINTER_BREAK ? ", and once school reopens, simply come by" : ", or simply come by"}. A
+                member of the office is always glad to show you around and
+                answer whatever is on your mind.
               </p>
             </div>
           </FadeIn>
@@ -141,7 +162,7 @@ export default function ContactPage() {
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/8 text-primary">
                 <Clock strokeWidth={1.75} size={20} />
               </span>
-              <h3 className="mt-4 font-display text-xl">Office hours</h3>
+              <h3 className="mt-4 font-display text-xl">Office hours <span className="text-base text-ink-soft">(term time)</span></h3>
               <ul className="mt-3 space-y-1.5 text-ink-soft">
                 <li>{SCHOOL.timings.weekday}</li>
                 <li>{SCHOOL.timings.saturday}</li>

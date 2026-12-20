@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, webPageJsonLd } from "@/lib/metadata";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { BOARD_LINE } from "@/lib/admissionsFacts";
 import { Trees, ShieldCheck, BookOpen, Palette, Bus, Trophy } from "lucide-react";
 
 import { PageHero } from "@/components/PageHero";
@@ -12,11 +15,12 @@ import { StatBand } from "@/components/ui/StatBand";
 import { Constellation } from "@/components/Constellation";
 import { SCHOOL } from "@/lib/constants";
 
+const DESCRIPTION =
+  "Kids Planet School was founded in 2010 in Dhalpur, Kullu. Sixteen years of small classes and patient teaching, Pre-Nursery to Class 8.";
 export const metadata: Metadata = pageMetadata({
   path: "/about/",
   title: "About Our School, Since 2010",
-  description:
-    "Kids Planet School was founded in 2010 in Dhalpur, Kullu. Sixteen years of small classes and patient teaching, Pre-Nursery to Class 8.",
+  description: DESCRIPTION,
 });
 
 const FACILITIES = [
@@ -31,6 +35,7 @@ const FACILITIES = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ path: "/about/", type: "AboutPage", name: "About Our School, Since 2010 | Kids Planet School, Kullu", description: DESCRIPTION })} />
       <PageHero
         eyebrow="About Kids Planet"
         title={
@@ -41,6 +46,7 @@ export default function AboutPage() {
         }
         intro="Established in 2010, Kids Planet has grown from a small playgroup into a Pre-Nursery to Class 8 school trusted by hundreds of Kullu families."
       />
+      <Breadcrumbs trail={[{ name: "About", path: "/about/" }]} />
 
       {/* Founder story */}
       <Section tone="canvas">
@@ -50,7 +56,7 @@ export default function AboutPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/founders/founders-portrait.jpg"
-                alt="The founders of Kids Planet"
+                alt="The two founders of Kids Planet School, Kullu, each seated at a desk in the school office"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -146,6 +152,12 @@ export default function AboutPage() {
         <div className="mt-12">
           <StatBand stats={SCHOOL.stats} onDark />
         </div>
+        <ul className="mt-10 grid gap-x-8 gap-y-2 text-canvas/85 sm:grid-cols-2">
+          <li>English medium, Pre-Nursery to Class 8.</li>
+          <li>{BOARD_LINE}</li>
+          <li>184 children and 14 teachers, about 13 children to every teacher across the school.</li>
+          <li>Gurubehar, Dhalpur, Kullu. Founded in {SCHOOL.founded}.</li>
+        </ul>
       </Section>
 
       {/* Facilities */}

@@ -202,7 +202,9 @@ export function Analytics() {
       const digits = text.replace(/\D/g, "");
       const kind = /94180\s?23454/.test(text) || digits.endsWith("9418023454")
         ? "phone number"
-        : /dhalpur|gurubehar|175101/i.test(text)
+        : /80916\s?92099/.test(text) || digits.endsWith("8091692099")
+          ? "whatsapp number"
+          : /dhalpur|gurubehar|175101/i.test(text)
           ? "address"
           : /@/.test(text)
             ? "email"
