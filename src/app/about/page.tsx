@@ -101,13 +101,14 @@ export default function AboutPage() {
       <Section tone="surface">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
           <FadeIn>
-            {/* Karan's portrait (20 Dec 2026): Children's Day 2026, marketing/principal-photos/
-                3-portraits/ChildrensDay-seated-IMG_9694.jpg, cropped 3:4. */}
+            {/* Karan's portrait (21 Dec 2026): Children's Day 2026 frame IMG_9696 (K-B), levelled,
+                window and desk cleaned, lint and glasses glare removed (scratchpad kb-profile + glare/,
+                duo #20261220-2306). 3:4 at 720x960; ?v= busts the browser cache of the old file. */}
             <figure className="mx-auto w-full max-w-[320px] lg:mx-0">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl ring-1 ring-gold/40">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/leadership/karan-parmar.jpg"
+                  src="/images/leadership/karan-parmar.jpg?v=20261221"
                   alt="Karan Parmar, Chairman and Principal of Kids Planet School, Kullu, seated at a classroom desk"
                   width={720}
                   height={960}

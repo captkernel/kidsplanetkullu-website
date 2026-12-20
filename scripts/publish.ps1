@@ -94,6 +94,8 @@ if (-not $SkipBuild) {
   try {
     Write-Host "Test build (npm run build)..."
     npm run build
+    # next/font fetches Google Fonts during the build and the fetch sometimes times out: retry once.
+    if ($LASTEXITCODE -ne 0) { Write-Host "Build failed; retrying once in 20 s (Google Fonts fetch)..."; Start-Sleep -Seconds 20; npm run build }
     if ($LASTEXITCODE -ne 0) { throw "Local build failed. Nothing was published." }
     foreach ($p in "index.html", "links\index.html", "admissions\index.html", "admissions\apply\index.html", "parent\index.html", "contact\index.html", "fees\index.html", "photos\index.html", "careers\index.html", "llms-full.txt") {
       if (-not (Test-Path (Join-Path $src "out\$p"))) { throw "Build is missing out\$p. Nothing was published." }

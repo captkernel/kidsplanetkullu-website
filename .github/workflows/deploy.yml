@@ -24,7 +24,9 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci
-      - run: npm run build
+      # next/font downloads Google Fonts during the build; that download sometimes times out
+      # (failed deploys 20 Dec 2026). Retry up to twice before giving up.
+      - run: npm run build || (sleep 30 && npm run build) || (sleep 60 && npm run build)
         env:
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
           NEXT_PUBLIC_PULSE_URL: ${{ vars.NEXT_PUBLIC_PULSE_URL }}
