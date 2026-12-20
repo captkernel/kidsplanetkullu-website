@@ -14,6 +14,10 @@ export function AdmissionsNotice({
   tone?: "light" | "dark";
   className?: string;
 }) {
+  // Karan, 20 Dec 2026: "Remove the winter break notices from all screens." While WINTER_BREAK is on,
+  // the notice box is not shown anywhere. When the flag is switched off (8 Feb 2027) the plain
+  // "visiting the school" box returns.
+  if (WINTER_BREAK) return null;
   const dark = tone === "dark";
   const box = dark
     ? "border-canvas/25 bg-black/25 text-canvas"

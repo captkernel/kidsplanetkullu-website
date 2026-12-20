@@ -24,6 +24,8 @@ export const NEXT_FEES_ANNOUNCED: boolean = false;
 export const TUITION_DUE = ["10 March", "10 June", "10 September", "10 November"];
 export const FEES_PDF = "/fees/kids-planet-fees-2026-27.pdf";
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+/** Annual charge is always shown as its two halves, e.g. "₹7,000 × 2" (Karan, 20 Dec 2026), never as one sum. */
+export const annualText = (annual: number) => `${inr(annual / 2)} × 2`;
 // NEVER show a sum of the fees (no yearly or first-year total) anywhere: only the separate parts,
 // registration, annual charge and tuition per quarter (Karan, 20 Dec 2026). check-seo.mjs fails the
 // build on "Yearly total", "First year", "total for the year" or any of the old computed totals.
@@ -46,7 +48,7 @@ const byStage = (pick: (f: (typeof FEES)[number]) => number) => {
 };
 export const FEE_PARTS_TEXT =
   `Tuition per quarter is ${byStage((f) => f.quarter)}, paid four times a year (due ${TUITION_DUE.join(", ")}). ` +
-  `The annual charge is ${byStage((f) => f.annual)}, paid in two halves. ` +
+  `The annual charge is ${inr(FEES[0].annual / 2)} × 2 (paid in two halves) for every stage. ` +
   `New admissions also pay a one-time registration of ${byStage((f) => f.admission)}.`;
 export const FEE_NOTE =
   "Registration is paid once, by new admissions only. The annual charge is paid in two halves. Tuition is paid every quarter, four times a year.";

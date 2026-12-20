@@ -22,6 +22,7 @@ import {
   FEES_PDF,
   TUITION_DUE,
   inr,
+  annualText,
 } from "@/lib/admissionsFacts";
 
 // Every figure and every fee sentence comes from admissionsFacts.ts (the one fee state).
@@ -97,10 +98,10 @@ export default function FeesPage() {
                       <th scope="row" className="py-2.5 pr-3 align-top font-medium text-ink">
                         Annual charge
                         <span className="block text-xs font-normal text-ink-soft">
-                          Paid in two halves of {inr(f.annual / 2)}
+                          Paid in two halves
                         </span>
                       </th>
-                      <td className="py-2.5 text-right align-top tabular-nums text-ink">{inr(f.annual)}</td>
+                      <td className="py-2.5 text-right align-top tabular-nums text-ink">{annualText(f.annual)}</td>
                     </tr>
                     <tr>
                       <th scope="row" className="py-2.5 pr-3 align-top font-medium text-ink">

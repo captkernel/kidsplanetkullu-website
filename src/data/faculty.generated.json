@@ -165,13 +165,13 @@
       "photo": "/images/faculty/sapna.jpg"
     },
     {
-      "name": "Shanta",
+      "name": "Soma Devi",
       "title": "Support staff",
       "isTeacher": false,
       "classTeacherOf": null,
       "subjects": [],
       "qualification": "",
-      "photo": "/images/faculty/shanta.jpg"
+      "photo": "/images/faculty/soma-devi.jpg"
     },
     {
       "name": "Shivantika Mahant",
@@ -186,13 +186,13 @@
       "photo": null
     },
     {
-      "name": "Soma Devi",
+      "name": "Shanta",
       "title": "Support staff",
       "isTeacher": false,
       "classTeacherOf": null,
       "subjects": [],
       "qualification": "",
-      "photo": "/images/faculty/soma-devi.jpg"
+      "photo": "/images/faculty/shanta.jpg"
     },
     {
       "name": "Tulsi Devi",

@@ -51,10 +51,18 @@ const teachers = allStaff
   .filter((s) => s.isTeacher)
   .slice()
   .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
-const supportStaff = allStaff
+const supportStaffSorted = allStaff
   .filter((s) => !s.isTeacher)
   .slice()
   .sort((a, b) => a.name.localeCompare(b.name));
+// Karan, 20 Dec 2026: swap the positions of Shanta and Soma Devi in the support-staff row.
+const supportStaff = (() => {
+  const l = supportStaffSorted.slice();
+  const a = l.findIndex((s) => s.name === "Shanta");
+  const b = l.findIndex((s) => s.name === "Soma Devi");
+  if (a >= 0 && b >= 0) [l[a], l[b]] = [l[b], l[a]];
+  return l;
+})();
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/);

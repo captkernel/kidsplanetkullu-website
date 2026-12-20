@@ -134,6 +134,9 @@ if (resizeJobs.length) {
   execFileSync("python", ["-c", py, ...resizeJobs.flat()], { stdio: "inherit" });
 }
 
+// (Support-staff order on the page is set in src/app/faculty/page.tsx, which sorts by name and then
+// swaps Shanta and Soma Devi per Karan, 20 Dec 2026. The order in this JSON does not matter.)
+
 const teachers = staff.filter((s) => s.isTeacher);
 const payload = {
   source: "Kids Planet Student Portal (staff_profiles, active) - public fields only: name, role, subjects, class, qualification, portrait",

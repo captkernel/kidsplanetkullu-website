@@ -22,6 +22,7 @@ import {
   VISIT_SHORT,
   WINTER_BREAK,
   inr,
+  annualText,
   AGES,
   AGE_NOTE,
   SESSION_START,
@@ -120,7 +121,7 @@ export default function PreschoolPage() {
                   ["Session", SESSION_START],
                   ["Approach", PRESCHOOL_APPROACH],
                   ...(kgFee
-                    ? [["Fees", `Pre-Nursery to UKG: tuition ${inr(kgFee.quarter)} a quarter, annual charge ${inr(kgFee.annual)} (paid in two halves), one-time registration ${inr(kgFee.admission)} for new admissions. ${FEE_STATUS_SHORT}`]]
+                    ? [["Fees", `Pre-Nursery to UKG: tuition ${inr(kgFee.quarter)} a quarter, annual charge ${annualText(kgFee.annual)} (paid in two halves), one-time registration ${inr(kgFee.admission)} for new admissions. ${FEE_STATUS_SHORT}`]]
                     : []),
                   ["Visit", VISIT_SHORT],
                   ["Phone", SCHOOL.phoneDisplay],

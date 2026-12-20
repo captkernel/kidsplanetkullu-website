@@ -35,6 +35,7 @@ import {
   FEE_PARTS_TEXT,
   VISIT_LINE,
   inr,
+  annualText,
   AGES,
   AGE_NOTE,
   SESSION_START,
@@ -249,7 +250,7 @@ export default function AdmissionsPage() {
                         <span className="font-medium text-ink">{f.stage}</span>
                         <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-ink-soft">
                           <span>Registration <span className="tabular-nums text-ink">{inr(f.admission)}</span></span>
-                          <span>Annual charge <span className="tabular-nums text-ink">{inr(f.annual)}</span></span>
+                          <span>Annual charge <span className="tabular-nums text-ink">{annualText(f.annual)}</span></span>
                           <span>Tuition <span className="tabular-nums text-ink">{inr(f.quarter)}</span> a quarter</span>
                         </span>
                       </li>
