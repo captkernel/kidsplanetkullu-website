@@ -30,6 +30,8 @@ export const SCHOOL = {
   social: {
     facebook: "https://www.facebook.com/kidsplanet2010/",
     instagram: "https://www.instagram.com/kidsplanet_kullu/",
+    // School page created 21 Dec 2026, run from Karan's profile (super admin).
+    linkedin: "https://www.linkedin.com/company/kidsplanetkullu/",
   },
   justdial:
     "https://www.justdial.com/Kullu/Kids-Planet-Above-Circuit-House-Miyanbehar-Dhalpur/9999P1902-1902-221104022902-R7X7_BZDET",

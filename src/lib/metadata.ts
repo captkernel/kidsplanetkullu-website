@@ -106,7 +106,7 @@ export function getSchoolJsonLd() {
       ],
       foundingDate: "2010",
       founder: { "@type": "Person", name: SCHOOL.founder },
-      sameAs: [SCHOOL.social.facebook, SCHOOL.social.instagram, SCHOOL.justdial, SCHOOL.schoolspedia, SCHOOL.mapUrl],
+      sameAs: [SCHOOL.social.facebook, SCHOOL.social.instagram, SCHOOL.social.linkedin, SCHOOL.justdial, SCHOOL.schoolspedia, SCHOOL.mapUrl],
     },
     {
       "@context": "https://schema.org",

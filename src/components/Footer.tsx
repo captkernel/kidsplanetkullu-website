@@ -60,6 +60,9 @@ export function Footer() {
               <a href={SCHOOL.social.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">
                 Instagram
               </a>
+              <a href={SCHOOL.social.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">
+                LinkedIn
+              </a>
             </p>
             <p className="mt-2 text-sm text-canvas/70">
               Find us on{" "}
