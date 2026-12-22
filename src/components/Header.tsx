@@ -39,9 +39,11 @@ export function Header() {
       }`}
     >
       <div className="container-page flex h-[72px] items-center justify-between gap-3 lg:gap-6">
-        <Link href="/" prefetch={false} className="flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label={`${SCHOOL.name} home`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/kp-crest-176.png" alt="" className="h-12 w-auto shrink-0" width={44} height={48} />
+        <Link href="/" prefetch={false} className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <picture>
+            <source type="image/webp" srcSet="/kp-crest-176.webp" />
+            <img src="/kp-crest-176.png" alt="" className="h-12 w-auto shrink-0" width={44} height={48} />
+          </picture>
           <span className="flex flex-col leading-none">
             <span className="font-display text-lg font-semibold tracking-tight text-ink">
               {SCHOOL.name}
@@ -103,7 +105,7 @@ export function Header() {
         {/* Phones: the parent area is one tap from every page, beside the menu button. */}
         <Link
           href="/parent/"
-          aria-label="Parent login"
+          aria-label="Parents: sign in to the parent area"
           className="ml-auto inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-primary/30 px-3 text-sm font-semibold text-primary lg:hidden"
         >
           <UserRound size={16} strokeWidth={1.75} />

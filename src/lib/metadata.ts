@@ -50,12 +50,12 @@ export function getSchoolJsonLd() {
       "@type": ["School", "Preschool", "ElementarySchool", "MiddleSchool"],
       "@id": `${SITE_URL}/#school`,
       name: "Kids Planet School",
-      alternateName: ["Kids Planet", "Kids Planet Kullu", "Kids Planet School Kullu"],
+      alternateName: ["Kids Planet School, Kullu", "Kids Planet School Dhalpur", "Kids Planet Kullu", "Kids Planet School Kullu", "Kids Planet"],
       // The founder description is kept word for word; the board line is added after it.
       description: `${SCHOOL.description} ${BOARD_LINE} ${BOARD_EXPANDED}`,
       // AI assistants confuse us with unrelated "Kids Planet" nurseries elsewhere; say which one we are.
       disambiguatingDescription:
-        "English-medium school for Pre-Nursery to Class 8 in Gurubehar, Dhalpur, Kullu, Himachal Pradesh, India, founded in 2010.",
+        "English-medium school in Gurubehar, Dhalpur, Kullu, Himachal Pradesh, India, Pre-Nursery to Class 8, founded 2010; not connected with other schools or nurseries named Kids Planet.",
       slogan: SCHOOL.motto,
       // Medium of instruction. knowsLanguage is valid on Organization (so on School/Preschool/ElementarySchool);
       // inLanguage is not, so it is only set on the WebSite and FAQPage (CreativeWork) below.

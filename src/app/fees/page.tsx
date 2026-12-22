@@ -40,8 +40,10 @@ export default function FeesPage() {
       <JsonLd data={webPageJsonLd({ path: PATH, name: `${TITLE} | Kids Planet School, Kullu`, description: DESCRIPTION })} />
       {/* Letterhead for the printed / PDF copy only. */}
       <div className="print-only print-flex hidden items-center gap-3 px-5 pt-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/kp-crest-176.png" alt="" width={44} height={48} className="h-12 w-auto" />
+        <picture>
+          <source type="image/webp" srcSet="/kp-crest-176.webp" />
+          <img src="/kp-crest-176.png" alt="" width={44} height={48} className="h-12 w-auto" />
+        </picture>
         <div>
           <p className="font-display text-xl font-semibold text-ink">Kids Planet School</p>
           <p className="text-xs text-ink-soft">Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101 · {SCHOOL.motto}</p>

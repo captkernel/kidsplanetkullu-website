@@ -17,6 +17,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { SCHOOL } from "@/lib/constants";
 import { telHref } from "@/lib/links";
 import { PhoneText } from "@/components/PhoneText";
+import { Picture } from "@/components/ui/Picture";
 
 const DESCRIPTION =
   "Admissions open for 2027-28 at Kids Planet School, Dhalpur, Kullu. Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+. Call 94180 23454.";
@@ -191,10 +192,17 @@ export default function AdmissionsPage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
           <FadeIn className="relative">
             <div className="overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-card)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              {/* Lazy + <picture>: otherwise the home page's prefetch of /admissions/ made the
+                  browser preload this 189 KB JPG while the home page was still loading. */}
+              <Picture
                 src="/images/campus/courtyard-activities.jpg"
+                widths={[480, 960]}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 alt="Teachers and young children together in the gated courtyard of Kids Planet School, Dhalpur, Kullu"
+                width={960}
+                height={1280}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[4/3] h-full w-full object-cover"
               />
             </div>

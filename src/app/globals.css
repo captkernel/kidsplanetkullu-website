@@ -146,7 +146,7 @@ html {
   html { scroll-snap-type: none; }
 }
 
-/* The hero is a SHORTER snap panel: it is the first snap point but sits
+/* The hero is a SHORTER panel (not a snap point, see below) that sits
    noticeably below full viewport height so the page opens lighter. It still
    clears the fixed header and centres its content. On very small phones it
    may grow past its min-height; that is fine, it simply scrolls. */
@@ -154,7 +154,10 @@ html {
   position: relative; /* contain the absolute bg image + scrim so they clip to
                          the hero and never bleed into the next section */
   min-height: 84vh; /* a proper first-screen hero, not a cropped band */
-  scroll-snap-align: start;
+  /* No scroll-snap-align here (22 Dec 2026): with scroll-padding-top the hero's snap point made
+     the browser scroll the page by 1px as it first painted, and Chrome then recorded NO Largest
+     Contentful Paint for the home page (Lighthouse showed LCP 7 to 10 s). The page top is the
+     hero's natural resting point anyway. */
   display: flex;
   flex-direction: column;
   justify-content: center;

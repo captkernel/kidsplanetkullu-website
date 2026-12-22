@@ -29,6 +29,7 @@ import {
   SESSION_START,
   DOCUMENTS,
   TRANSPORT,
+  ONE_SCHOOL_LINE,
 } from "@/lib/admissionsFacts";
 
 const PATH = "/admissions/faq/";
@@ -61,6 +62,13 @@ const ITEMS: Item[] = [
     detail:
       "For the 2027-28 session the school takes children into Pre-Nursery, Nursery, LKG, UKG and Classes 1 to 8. Pre-Nursery reopens with the 2027-28 session.",
     links: [{ href: "/programs/", label: "What each stage learns" }],
+  },
+  {
+    id: "after-ukg",
+    q: "Can my child stay at Kids Planet after UKG?",
+    short: "Yes. The school carries on from UKG into Class 1 and up to Class 8.",
+    detail: ONE_SCHOOL_LINE,
+    links: [{ href: "/preschool/", label: "The pre-school years" }],
   },
   {
     id: "age",

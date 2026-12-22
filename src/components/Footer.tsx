@@ -45,8 +45,10 @@ export function Footer() {
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/kp-crest-176.png" alt="" className="h-14 w-auto shrink-0" width={52} height={56} />
+              <picture>
+                <source type="image/webp" srcSet="/kp-crest-176.webp" />
+                <img src="/kp-crest-176.png" alt="" className="h-14 w-auto shrink-0" width={52} height={56} />
+              </picture>
               <span className="font-display text-xl font-semibold">{SCHOOL.name}</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-canvas/70">

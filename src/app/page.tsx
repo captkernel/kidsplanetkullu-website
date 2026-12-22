@@ -28,7 +28,8 @@ import { whatsappHref } from "@/lib/links";
 import { clean } from "@/lib/text";
 import { getSchoolJsonLd, jsonLdHtml } from "@/lib/metadata";
 import { AdmissionsNotice } from "@/components/AdmissionsNotice";
-import { VISIT_LINE } from "@/lib/admissionsFacts";
+import { VISIT_LINE, TRANSPORT, ONE_SCHOOL_LINE } from "@/lib/admissionsFacts";
+import { Picture } from "@/components/ui/Picture";
 
 import announcements from "@/content/announcements.json";
 
@@ -102,6 +103,7 @@ const STAGES = [
     body: "Play, sound, and story build the first love of learning, long before worksheets.",
     image: "/images/classroom/colorful-preschool.jpg",
     href: "/preschool/",
+    cta: "More about the early years",
   },
   {
     label: "Primary",
@@ -109,6 +111,7 @@ const STAGES = [
     body: "Reading, numbers, and ideas taught for real understanding, in an English-medium classroom.",
     image: "/images/classroom/students-in-class.jpg",
     href: "/programs#primary",
+    cta: "More about primary",
   },
   {
     label: "Middle",
@@ -116,6 +119,7 @@ const STAGES = [
     body: "Genuine depth in science and mathematics, and the confidence to lead and move on.",
     image: "/images/activities/science-exhibition.jpg",
     href: "/programs#middle",
+    cta: "More about middle school",
   },
 ];
 
@@ -123,7 +127,7 @@ const SAFE_HANDS = [
   {
     icon: Bus,
     title: "Careful vans on mountain roads",
-    body: "Familiar, trained drivers hold slow, steady, supervised routes across the valley.",
+    body: TRANSPORT,
   },
   {
     icon: DoorClosed,
@@ -212,10 +216,18 @@ export default function HomePage() {
         {/* Full-bleed campus photograph, the industry-standard school hero: a warm
             authentic student moment. Gentle parallax, reduced-motion safe. */}
         <div className="absolute inset-0 -z-30 overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          {/* The LCP element on phones: loaded first (fetchPriority high, never lazy), AVIF/WebP
+              at the full 1080px width because the hero crops it tall on a phone. */}
+          <Picture
             src="/images/campus/morning-assembly.jpg"
+            widths={[1080]}
+            sizes="100vw"
+            avif
             alt="Children at morning assembly on the Kids Planet campus in Dhalpur, Kullu"
+            width={1080}
+            height={608}
+            loading="eager"
+            fetchPriority="high"
             className="hero-parallax h-full w-full object-cover object-[center_35%]"
           />
         </div>
@@ -233,14 +245,20 @@ export default function HomePage() {
             {/* Logo to the LEFT of the text, a decent moderate size, nudged
                 toward the left edge of the hero. Stacks above the text on mobile. */}
             <div className="hero-logo flex shrink-0 items-center sm:-ml-8 lg:-ml-20">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/kp-logo-nocircles-400.png"
-                alt="Kids Planet School crest"
-                width={112}
-                height={112}
-                className="h-28 w-auto object-contain sm:h-40 lg:h-48"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/kp-logo-nocircles-224.webp 224w, /kp-logo-nocircles-400.webp 400w"
+                  sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 112px"
+                />
+                <img
+                  src="/kp-logo-nocircles-400.png"
+                  alt="Kids Planet School crest"
+                  width={112}
+                  height={112}
+                  className="h-28 w-auto object-contain sm:h-40 lg:h-48"
+                />
+              </picture>
             </div>
             <div className="max-w-xl">
               <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-soft">
@@ -295,7 +313,9 @@ export default function HomePage() {
                 {QUICK_LINKS.map((l, i) => (
                   <li key={l.href} className="flex items-center gap-1">
                     {i > 0 && <span aria-hidden className="px-1 text-gold-soft">·</span>}
-                    <Link href={l.href} className="underline decoration-canvas/40 underline-offset-4 hover:text-gold-soft">
+                    {/* /photos/ is not prefetched: its RSC payload made the browser preload the
+                        photo page's first pictures (about 480 KB) while the home page loaded. */}
+                    <Link href={l.href} prefetch={l.href === "/photos/" ? false : undefined} className="underline decoration-canvas/40 underline-offset-4 hover:text-gold-soft">
                       {l.label}
                     </Link>
                   </li>
@@ -382,6 +402,9 @@ export default function HomePage() {
               >
                 One path through the foundation years.
               </h2>
+              <p className="mt-2 text-[0.9rem] leading-snug text-ink-soft sm:mt-3 sm:text-base sm:leading-relaxed">
+                {ONE_SCHOOL_LINE}
+              </p>
             </div>
             <Button href="/programs" variant="ghost" size="md">
               See all programs <ArrowRight size={16} strokeWidth={1.75} />
@@ -395,10 +418,15 @@ export default function HomePage() {
                 <Card hover className="group flex h-full flex-row overflow-hidden sm:flex-col">
                   {/* The photo is tappable too: visitors tapped it expecting to go on. */}
                   <Link href={s.href} tabIndex={-1} aria-hidden className="relative block aspect-square w-28 shrink-0 overflow-hidden sm:aspect-[4/3] sm:w-auto">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Picture
                       src={s.image}
+                      widths={[320, 640]}
+                      sizes="(min-width: 640px) 33vw, 112px"
                       alt=""
+                      width={640}
+                      height={s.image.includes("science") ? 853 : 1138}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
                     />
                   </Link>
@@ -414,7 +442,7 @@ export default function HomePage() {
                       href={s.href}
                       className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-[gap] hover:gap-2.5 sm:mt-3"
                     >
-                      Learn more <ArrowRight size={15} strokeWidth={2} />
+                      {s.cta} <ArrowRight size={15} strokeWidth={2} />
                     </Link>
                   </div>
                 </Card>
@@ -431,10 +459,16 @@ export default function HomePage() {
           <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
             <FadeIn className="relative order-last hidden sm:block lg:order-first">
               <div className="overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-card)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                {/* Lazy: this photo is hidden on phones, and a lazy image that is not shown is not downloaded. */}
+                <Picture
                   src="/images/campus/courtyard-activities.jpg"
+                  widths={[480, 960]}
+                  sizes="(min-width: 1024px) 45vw, 90vw"
                   alt="Teachers and young children together in the gated courtyard of Kids Planet School, Dhalpur, Kullu"
+                  width={960}
+                  height={1280}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto"
                 />
               </div>

@@ -108,5 +108,10 @@ export const SESSION_START =
 export const DOCUMENTS =
   "Your child's birth certificate and a recent photo, and the last report card or transfer certificate if your child has been to school before.";
 
+/** One school from 2 to about 14, said the same way on home, /preschool/, /programs/, the FAQ
+ * and llms.txt (by hand). AI assistants did not pick this up from the class lists alone. */
+export const ONE_SCHOOL_LINE =
+  "Children can join at 2 in Pre-Nursery and stay right through Class 8, to about 14: one school, one family of teachers, and no change of school after UKG.";
+
 export const TRANSPORT =
   "School vans run known, supervised routes across the Kullu town area. Ask the office whether a van covers your area.";

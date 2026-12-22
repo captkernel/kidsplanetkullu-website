@@ -26,6 +26,7 @@ import {
   AGES,
   AGE_NOTE,
   SESSION_START,
+  ONE_SCHOOL_LINE,
 } from "@/lib/admissionsFacts";
 import programs from "@/content/programs.json";
 
@@ -172,6 +173,7 @@ export default function PreschoolPage() {
         <div className="mx-auto max-w-3xl">
           <Eyebrow>The four pre-school years</Eyebrow>
           <h2 className="mt-3 font-display text-3xl md:text-4xl">From a first day at two to Class 1 at six.</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{ONE_SCHOOL_LINE}</p>
           <div className="mt-8 divide-y divide-line border-y border-line">
             {stages.map((s) => (
               <article key={s.id} id={s.id} className="scroll-mt-28 py-7">

@@ -3,7 +3,7 @@ import { pageMetadata, webPageJsonLd, SITE_URL } from "@/lib/metadata";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
-import { BOARD_LINE, PRESCHOOL_APPROACH } from "@/lib/admissionsFacts";
+import { BOARD_LINE, PRESCHOOL_APPROACH, ONE_SCHOOL_LINE } from "@/lib/admissionsFacts";
 import { Check, Heart, Compass, ShieldCheck, Sprout } from "lucide-react";
 
 import { PageHero } from "@/components/PageHero";
@@ -122,7 +122,7 @@ export default function ProgramsPage() {
         intro="Kids Planet carries a child from the first day of Pre-Nursery to a confident Class 8, one stage flowing into the next with no jolt in between. Here is how each one works."
       >
         <p className="max-w-2xl leading-relaxed text-ink-soft">
-          {BOARD_LINE} {PRESCHOOL_APPROACH} English medium throughout.{" "}
+          {ONE_SCHOOL_LINE} {BOARD_LINE} {PRESCHOOL_APPROACH} English medium throughout.{" "}
           <Link href="/preschool/" className="font-semibold text-primary underline underline-offset-4">
             More on the pre-school years
           </Link>
