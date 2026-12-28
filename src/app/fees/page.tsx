@@ -19,6 +19,7 @@ import {
   FEE_STATUS_LEAD,
   FEE_STATUS_NEXT,
   FEE_NOTE,
+  SIBLING_NOTE,
   FEES_PDF,
   TUITION_DUE,
   inr,
@@ -26,7 +27,7 @@ import {
 } from "@/lib/admissionsFacts";
 
 // Every figure and every fee sentence comes from admissionsFacts.ts (the one fee state).
-// No sibling concession: not approved for publication (Karan, 20 Dec 2026).
+// Sibling concession: approved for publication by Karan, 28 Dec 2026 (SIBLING_NOTE).
 // No sum of the fees anywhere, only the separate parts (Karan, 20 Dec 2026).
 const PATH = "/fees/";
 const TITLE = "Fee Structure";
@@ -103,7 +104,7 @@ export default function FeesPage() {
                           Paid in two halves
                         </span>
                       </th>
-                      <td className="py-2.5 text-right align-top tabular-nums text-ink">{annualText(f.annual)}</td>
+                      <td className="py-2.5 text-right align-top tabular-nums whitespace-nowrap text-ink">{annualText(f.annual)}</td>
                     </tr>
                     <tr>
                       <th scope="row" className="py-2.5 pr-3 align-top font-medium text-ink">
@@ -122,6 +123,7 @@ export default function FeesPage() {
 
           <div className="mt-8 space-y-3 text-base leading-relaxed text-ink-soft">
             <p>{FEE_NOTE}</p>
+            <p className="font-semibold text-ink">{SIBLING_NOTE}</p>
             <p>There is no fee to apply. The registration is paid only when your child joins.</p>
             <p className="print-only hidden">
               Kids Planet School, Gurubehar, Dhalpur, Kullu, Himachal Pradesh 175101. Call {SCHOOL.phoneDisplay}.

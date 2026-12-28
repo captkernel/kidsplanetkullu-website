@@ -108,7 +108,7 @@ const ITEMS: Item[] = [
     // Parents search this in Hindi too ("स्कूल की टाइमिंग क्या है?").
     id: "timings",
     q: "What are the school timings?",
-    short: `In term time: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}. ${SCHOOL.timings.sunday}.`,
+    short: `In term time, Classes 1 to 8 are Monday to Friday, 9:00 AM to 3:00 PM, and Pre-Nursery to UKG are ${SCHOOL.timings.preschool}. ${SCHOOL.timings.saturday}. ${SCHOOL.timings.sunday}.`,
     detail: WINTER_BREAK
       ? `${WINTER_DATES} The office still answers calls and WhatsApp messages during the break.`
       : "The office keeps the same hours, so call or visit during them.",

@@ -33,6 +33,7 @@ import {
   FEE_STATUS,
   FEE_STATUS_SHORT,
   FEE_NOTE,
+  SIBLING_NOTE,
   FEE_PARTS_TEXT,
   VISIT_LINE,
   inr,
@@ -264,7 +265,7 @@ export default function AdmissionsPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-xs leading-relaxed text-ink-soft">{FEE_NOTE}</p>
+                  <p className="mt-3 text-xs leading-relaxed text-ink-soft">{FEE_NOTE} {SIBLING_NOTE}</p>
                   <Button href="/fees/" size="md" className="mt-5">
                     See the full fee structure
                   </Button>

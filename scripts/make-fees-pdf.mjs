@@ -2,7 +2,7 @@
 // what the page says. Run after `npm run build`, then build again (or publish) so out/ carries it:
 //   node scripts/make-fees-pdf.mjs
 // Serves out/ on a throwaway local port, prints /fees/ with the page's own print CSS (A4, 14 mm,
-// @media print in globals.css) through Chrome, writes public/fees/kids-planet-fees-2026-27.pdf
+// @media print in globals.css) through Chrome, writes public/fees/kids-planet-fees-2027-28.pdf
 // (and the copy in out/), then stops the server. Playwright comes from dashboard/node_modules and
 // uses the installed Chrome (channel "chrome"): the bundled browser is not installed here.
 import { createServer } from "node:http";
@@ -13,7 +13,7 @@ import { createRequire } from "node:module";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "out");
-const PDF_REL = "fees/kids-planet-fees-2026-27.pdf";
+const PDF_REL = "fees/kids-planet-fees-2027-28.pdf";
 const require = createRequire("C:/Claude/KidsPlanet/dashboard/package.json");
 const { chromium } = require("playwright");
 

@@ -120,6 +120,7 @@ export default function PreschoolPage() {
                   ["Since", String(SCHOOL.founded)],
                   ["Pre-Nursery", "From 2 years. Reopens with the 2027-28 session"],
                   ["Session", SESSION_START],
+                  ["Timings", SCHOOL.timings.preschool],
                   ["Approach", PRESCHOOL_APPROACH],
                   ...(kgFee
                     ? [["Fees", `Pre-Nursery to UKG: tuition ${inr(kgFee.quarter)} a quarter, annual charge ${annualText(kgFee.annual)} (paid in two halves), one-time registration ${inr(kgFee.admission)} for new admissions. ${FEE_STATUS_SHORT}`]]

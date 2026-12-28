@@ -24,6 +24,8 @@ export const SCHOOL = {
   ageRange: "Ages 2–14",
   timings: {
     weekday: "Mon to Fri: 9:00 AM to 3:00 PM",
+    // Pre-Nursery to UKG finish earlier (Karan, 28 Dec 2026). `weekday` is Classes 1 to 8 and the office.
+    preschool: "Monday to Friday, 9:00 AM to 1:30 PM",
     saturday: "Saturday: 9:30 AM to 1:30 PM (Classes 2 to 8 only)",
     sunday: "Sunday: Closed",
   },

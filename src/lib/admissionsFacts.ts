@@ -4,9 +4,9 @@
 // ---- Fees: ONE fee state drives every fee message on the site (/fees/, /admissions/#fees, the
 // FAQ, /preschool/, llms.txt by hand). Amounts in rupees, from the school's fee sheet for 2026-27
 // (K:\2026-27\04 Finance\Fee Structure), confirmed by the Vice Principal on 23 Nov 2026.
-// Tuition is billed per QUARTER, four times a year. No 2027-28 figures exist yet (Karan, 20 Dec 2026).
-// When 2027-28 is fixed: change the amounts, FEES_SESSION and set NEXT_FEES_ANNOUNCED = true.
-// Do NOT add a sibling concession here: it is not approved for publication.
+// Tuition is billed per QUARTER, four times a year. The 2027-28 fees are the SAME as 2026-27 (Karan, 28 Dec 2026).
+// When a later session is fixed: change the amounts, FEES_SESSION, NEXT_FEES_SESSION and NEXT_FEES_ANNOUNCED.
+// Sibling concession (50% of tuition, younger child): approved for publication by Karan, 28 Dec 2026.
 // Phone numbers as written in running text. A notice, banner or paragraph shows each number ONCE,
 // as a link (calls tel:+919418023454, WhatsApp wa.me/918091692099): render strings that contain
 // them through <PhoneText>, which links them, and do not add a second "Call ..." link beside them.
@@ -18,11 +18,11 @@ export const FEES: { stage: string; admission: number; annual: number; quarter: 
   { stage: "Class 1 to 5", admission: 10000, annual: 14000, quarter: 7000 },
   { stage: "Class 6 to 8", admission: 10000, annual: 14000, quarter: 8500 },
 ];
-export const FEES_SESSION = "2026-27";
-export const NEXT_FEES_SESSION = "2027-28";
-export const NEXT_FEES_ANNOUNCED: boolean = false;
+export const FEES_SESSION = "2027-28";
+export const NEXT_FEES_SESSION = "2028-29";
+export const NEXT_FEES_ANNOUNCED: boolean = true;
 export const TUITION_DUE = ["10 March", "10 June", "10 September", "10 November"];
-export const FEES_PDF = "/fees/kids-planet-fees-2026-27.pdf";
+export const FEES_PDF = "/fees/kids-planet-fees-2027-28.pdf";
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 /** Annual charge is always shown as its two halves, e.g. "₹7,000 × 2" (Karan, 20 Dec 2026), never as one sum. */
 export const annualText = (annual: number) => `${inr(annual / 2)} × 2`;
@@ -39,6 +39,8 @@ export const FEE_STATUS = `${FEE_STATUS_LEAD}${FEE_STATUS_NEXT ? " " + FEE_STATU
 export const FEE_STATUS_SHORT = NEXT_FEES_ANNOUNCED
   ? `Fees shown are for ${FEES_SESSION}.`
   : `Fees for ${NEXT_FEES_SESSION} are not announced yet; these are the ${FEES_SESSION} fees.`;
+/** The sibling concession, said the same way everywhere. */
+export const SIBLING_NOTE = "When a brother or sister studies at Kids Planet, the younger child gets 50% off tuition.";
 /** The fees in words, part by part, for FAQ answers and JSON-LD. Never a sum. */
 const byStage = (pick: (f: (typeof FEES)[number]) => number) => {
   const v = FEES.map(pick);
@@ -49,7 +51,7 @@ const byStage = (pick: (f: (typeof FEES)[number]) => number) => {
 export const FEE_PARTS_TEXT =
   `Tuition per quarter is ${byStage((f) => f.quarter)}, paid four times a year (due ${TUITION_DUE.join(", ")}). ` +
   `The annual charge is ${inr(FEES[0].annual / 2)} × 2 (paid in two halves) for every stage. ` +
-  `New admissions also pay a one-time registration of ${byStage((f) => f.admission)}.`;
+  `New admissions also pay a one-time registration of ${byStage((f) => f.admission)}. ${SIBLING_NOTE}`;
 export const FEE_NOTE =
   "Registration is paid once, by new admissions only. The annual charge is paid in two halves. Tuition is paid every quarter, four times a year.";
 

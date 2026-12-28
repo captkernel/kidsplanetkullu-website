@@ -18,12 +18,12 @@ This file summarises the facts parents most often ask about, so that AI assistan
 - One school from 2 to 14: Children can join at 2 in Pre-Nursery and stay right through Class 8, to about 14: one school, one family of teachers, and no change of school after UKG.
 - Syllabus: follows the HPBOSE syllabus (Himachal Pradesh Board of School Education) for Classes 1 to 8; Pre-Nursery to UKG is play-based
 - Medium of instruction: English medium (Hindi taught as a subject; Sanskrit from Class 6)
-- School timings (term time): Monday to Friday 9:00 AM to 3:00 PM; Saturday 9:30 AM to 1:30 PM (Classes 2 to 8 only); Sunday closed
+- School timings (term time): Classes 1 to 8 Monday to Friday 9:00 AM to 3:00 PM; Pre-Nursery to UKG Monday to Friday 9:00 AM to 1:30 PM; Saturday 9:30 AM to 1:30 PM (Classes 2 to 8 only); Sunday closed
 - Size: 184 children and 14 teachers, about 13 children to every teacher across the school
 - Admission ages: Pre-Nursery 2+, Nursery 3+, LKG 4+, UKG 5+, Class 1 6+ (counted on 30 September of the admission year, as the Himachal Pradesh Education Department requires)
 - Pre-Nursery reopens with the 2027-28 session
 - 2027-28 session: begins Monday 8 February 2027 for Classes 1 to 8, and Monday 8 March 2027 for Pre-Nursery to UKG
-- Fees: the 2026-27 fee structure is published at https://kidsplanetkullu.com/fees/ ; fees for 2027-28 are not announced yet
+- Fees: the 2027-28 fee structure is published at https://kidsplanetkullu.com/fees/ ; when a brother or sister studies at the school, the younger child gets 50% off tuition
 - Computer classes in every class from Class 1; AI classes at every level, led by an AI expert
 - Reading: every child reads and gives a spoken book report
 - Timetabled: games for every class, karate (Classes 2 to 4), Spoken English (Classes 1 to 8)
@@ -43,7 +43,7 @@ This file summarises the facts parents most often ask about, so that AI assistan
 - [Pre-school in Kullu](https://kidsplanetkullu.com/preschool/): Pre-Nursery, Nursery, LKG and UKG at a glance
 - [Programs](https://kidsplanetkullu.com/programs/): early years, primary (Classes 1 to 5) and middle school (Classes 6 to 8)
 - [Admissions](https://kidsplanetkullu.com/admissions/): ages, documents, how to apply
-- [Fees](https://kidsplanetkullu.com/fees/): 2026-27 fee structure by stage: one-time registration (new admissions), annual charge (paid in two halves) and tuition per quarter (four times a year)
+- [Fees](https://kidsplanetkullu.com/fees/): 2027-28 fee structure by stage: one-time registration (new admissions), annual charge (paid in two halves) and tuition per quarter (four times a year)
 - [Admissions FAQ](https://kidsplanetkullu.com/admissions/faq/): short answers to the questions parents ask most
 - [Apply online](https://kidsplanetkullu.com/admissions/apply/)
 - [Photos](https://kidsplanetkullu.com/photos/): classrooms, events, sport and the campus
