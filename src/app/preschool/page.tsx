@@ -58,7 +58,7 @@ const CHECKLIST = [
     q: "Visit while classes are running",
     a: `Look at how teachers speak to the youngest children, how a crying child is settled, and whether the rooms are clean and bright. ${
       WINTER_BREAK
-        ? "Kids Planet's pre-school classes are on winter break until Monday 8 March 2027; call or WhatsApp to arrange a visit."
+        ? "Kids Planet's pre-school classes are on winter break until Monday 8 March 2027, and visitors are welcome from Sunday 10 January 2027."
         : "At Kids Planet you can walk in on any working day, with no appointment."
     }`,
   },

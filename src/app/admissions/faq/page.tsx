@@ -136,7 +136,7 @@ const ITEMS: Item[] = [
     id: "apply-online",
     q: "How do I apply online?",
     short:
-      "Fill the application form at kidsplanetkullu.com/admissions/apply/. It takes about five minutes on a phone.",
+      "Fill the application form at kidsplanetkullu.com/admissions/apply/. One short page is enough to send it; add the rest whenever it suits you.",
     detail:
       "Keep ready your child's date of birth, your mobile number, and photos of the birth certificate and your child if handy. The office then calls you to fix a visit. Bring the original documents on the visit; the seat is confirmed at the school office. You can check an application later at kidsplanetkullu.com/admissions/status/.",
     links: [
@@ -148,10 +148,10 @@ const ITEMS: Item[] = [
     id: "walk-in",
     q: "Can I visit the school without an appointment?",
     short: WINTER_BREAK
-      ? "Not during the winter break. Call or WhatsApp to arrange a visit; walk-ins resume when school reopens."
+      ? "Yes, from Sunday 10 January 2027. No appointment is needed."
       : "Yes. Walk in on any working day; no appointment is needed.",
     detail: WINTER_BREAK
-      ? `${WINTER_DATES} Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay} at any time during the break.`
+      ? `The school office is closed till 8 January. ${WINTER_DATES} Call ${SCHOOL.phoneDisplay} or WhatsApp ${SCHOOL.whatsappDisplay} at any time during the break.`
       : `Office hours: ${SCHOOL.timings.weekday}. ${SCHOOL.timings.saturday}. If you prefer a fixed time, send the visit form on the admissions page and the office will confirm it.`,
     links: [{ href: "/admissions/#visit", label: "Book a visit" }],
   },

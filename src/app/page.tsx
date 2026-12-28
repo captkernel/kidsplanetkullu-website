@@ -305,7 +305,7 @@ export default function HomePage() {
               href="/admissions/apply/"
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-canvas underline underline-offset-4 [text-shadow:0_1px_6px_rgba(0,0,0,.6)] hover:text-gold-soft"
             >
-              Or apply online, in about five minutes <ArrowRight size={15} strokeWidth={2} />
+              Or apply online, in one short page <ArrowRight size={15} strokeWidth={2} />
             </Link>
             <AdmissionsNotice tone="dark" className="mt-5 max-w-lg" />
             <nav aria-label="Quick links" className="mt-4">

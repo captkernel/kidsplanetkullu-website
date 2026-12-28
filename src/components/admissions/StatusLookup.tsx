@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Loader2, Phone, Search } from "lucide-react";
-import { admissionsOnline, api, loadSaved, STATUS_LABELS, type StatusResult } from "@/lib/admissions";
+import { admissionsOnline, api, DETAILS_OPEN, loadSaved, STATUS_LABELS, type StatusResult } from "@/lib/admissions";
 import { SCHOOL } from "@/lib/constants";
 import { telHref } from "@/lib/links";
 import { track } from "@/lib/track";
@@ -110,6 +111,19 @@ export function StatusLookup() {
                 </li>
               ))}
             </ol>
+          )}
+          {result.kind === "application" && (result.status === "started" || DETAILS_OPEN.includes(result.status)) && (
+            <p className="mt-6 leading-relaxed text-ink">
+              Want to add more details or documents?{" "}
+              {loadSaved()?.ref === result.ref ? (
+                <Link href="/admissions/apply/" className="font-semibold text-primary underline underline-offset-4">Open your form</Link>
+              ) : (
+                <>
+                  Open the application on the phone you used, or{" "}
+                  <Link href="/parent/" className="font-semibold text-primary underline underline-offset-4">sign in to your parent profile</Link>.
+                </>
+              )}
+            </p>
           )}
           <p className="mt-6 text-sm text-ink-soft">
             Documents added online: {result.documents}. Last updated{" "}

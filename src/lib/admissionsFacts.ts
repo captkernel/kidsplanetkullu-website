@@ -75,7 +75,7 @@ export const WINTER_TITLE = "Winter break";
 export const WINTER_NOTICE_LINES = [
   "Classes 1 to 8 are on winter break from Sunday 27 December 2026 and return on Monday 8 February 2027.",
   "Pre-Nursery to UKG return on Monday 8 March 2027.",
-  "Walk-ins resume when school reopens.",
+  "Visitors are welcome from Sunday 10 January 2027.",
 ];
 export const WINTER_NOTICE = WINTER_NOTICE_LINES.join(" ");
 /** The full dates, for the FAQ and llms.txt (same wording as the notice). */
@@ -84,11 +84,11 @@ export const WINTER_DATES = WINTER_NOTICE_LINES.slice(0, 2).join(" ");
 /** How to visit, said once for the whole site. Follows the winter flag. Carries NO phone number:
  * every place that shows it already links the numbers once beside it. */
 export const VISIT_LINE = WINTER_BREAK
-  ? "During the winter break, call or WhatsApp the office to arrange a visit. Walk-ins resume when school reopens on 8 February 2027."
+  ? "Visitors are welcome from Sunday 10 January 2027. The school office is closed till 8 January; you can call or WhatsApp us any time."
   : "Walk in on any working day. No appointment needed.";
 /** Very short form for "at a glance" tables (the Phone and WhatsApp rows carry the numbers). */
 export const VISIT_SHORT = WINTER_BREAK
-  ? "Call or WhatsApp to arrange a visit during the winter break; walk-ins resume on 8 February 2027"
+  ? "Visitors are welcome from Sunday 10 January 2027 (office closed till 8 January)"
   : "Any working day, no appointment";
 
 // From 01-strategy/CLAIMS-SHEET.md (school policy).

@@ -27,7 +27,7 @@ const quietBtn =
   "inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 " +
   "text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-canvas disabled:opacity-60";
 
-const DOCS_OPEN = ["started", "submitted", "in_review", "visit_booked"];
+const DOCS_OPEN = ["started", "submitted", "in_review", "visit_booked", "offered", "waitlisted"];
 const DOC_LABEL: Record<string, string> = Object.fromEntries(DOC_KINDS.map((d) => [d.kind, d.label]));
 const SHORT = `Please choose a password of at least ${MIN_PASSWORD} characters.`;
 
@@ -967,6 +967,11 @@ function ChildCard({ app: a, session, refresh }: { app: Application; session: st
       {a.status === "started" && (
         <Link href={`/admissions/apply/?ref=${a.ref}`} className={`${primaryBtn} mt-4`}>
           Finish and send this application
+        </Link>
+      )}
+      {a.kind !== "enquiry" && DOCS_OPEN.includes(a.status) && a.status !== "started" && (
+        <Link href={`/admissions/apply/?ref=${a.ref}`} className={`${primaryBtn} mt-4`}>
+          Add or change details
         </Link>
       )}
 

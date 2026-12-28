@@ -112,7 +112,7 @@ export default function ContactPage() {
               </p>
               <p>
                 Call during office hours, send a WhatsApp message any time
-                {WINTER_BREAK ? ", and once school reopens, simply come by" : ", or simply come by"}. A
+                {WINTER_BREAK ? ", or simply come by from Sunday 10 January 2027" : ", or simply come by"}. A
                 member of the office is always glad to show you around and
                 answer whatever is on your mind.
               </p>

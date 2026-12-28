@@ -13,7 +13,7 @@ import { SCHOOL } from "@/lib/constants";
 import { telHref } from "@/lib/links";
 
 const DESCRIPTION =
-  "Apply online for admission to Kids Planet School, Dhalpur, Kullu. Pre-Nursery to Class 8. About five minutes on your phone, no fee to apply.";
+  "Apply online for admission to Kids Planet School, Dhalpur, Kullu. Pre-Nursery to Class 8. One short page on your phone, add the rest later. No fee to apply.";
 export const metadata: Metadata = pageMetadata({
   path: "/admissions/apply/",
   title: `Apply online for ${SCHOOL.admissionsYear}`,
@@ -23,7 +23,6 @@ export const metadata: Metadata = pageMetadata({
 const KEEP_READY = [
   "Your child's date of birth",
   "Your mobile number",
-  "Photos of the birth certificate and your child, if handy",
 ];
 
 export default function ApplyPage() {
@@ -34,10 +33,10 @@ export default function ApplyPage() {
         eyebrow={`Admissions ${SCHOOL.admissionsYear}`}
         title={
           <>
-            Apply online, <em className="italic text-primary">in about five minutes.</em>
+            Apply online, <em className="italic text-primary">in one short page.</em>
           </>
         }
-        intro="Fill this in on your phone, and the office will call you to fix a visit. There is no fee to apply, and sending the form does not confirm a seat: nothing is final until you have seen the school."
+        intro="Send the few details below, and add the rest whenever it suits you. The office will call you to fix a visit. There is no fee to apply, and sending the form does not confirm a seat: nothing is final until you have seen the school."
       >
         <AdmissionsNotice className="max-w-2xl" />
       </PageHero>

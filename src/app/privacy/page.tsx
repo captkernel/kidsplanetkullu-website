@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 const ROWS: [string, string][] = [
   [
     "What we ask for",
-    "Your child's name, date of birth and class sought. Your name and mobile number. If you continue the application: parents' names, mobile numbers and occupations, your address, the last school attended, anything about your child's health you choose to tell us, and photos of the documents you choose to add.",
+    "Your child's name, date of birth and class sought. Your name and mobile number. If you choose to add more, now or later: your child's gender, blood group and last school; parents' names, mobile numbers, emails, education and occupations; your address; health, allergies and any support your child needs; how your child will travel, and who else may collect them; social category, religion and mother tongue, which the school must report on the Government's UDISE+ records; and photos of the documents you add. Each of these is optional online.",
   ],
   [
     "What we do not ask for online",
@@ -31,7 +31,7 @@ const ROWS: [string, string][] = [
   ],
   [
     "Who sees it",
-    "The school office and the Principal. We do not sell or share your details, and we do not use them for advertising.",
+    "The school office, the Principal and, for health and care, your child's class teacher. We do not sell or share your details, and we do not use them for advertising.",
   ],
   [
     "Where it is kept",
@@ -47,11 +47,11 @@ const ROWS: [string, string][] = [
   ],
   [
     "Signing in with Google",
-    "If you choose Continue with Google, Google tells us your name and email address and confirms that the email is yours. We do not see your Google password, and we receive nothing else from your Google account. Google's own privacy policy covers what Google records about the sign-in. On the application form, Fill in with Google only copies your name and email into the form on your phone; nothing is sent to us until you press Save and continue.",
+    "If you choose Continue with Google, Google tells us your name and email address and confirms that the email is yours. We do not see your Google password, and we receive nothing else from your Google account. Google's own privacy policy covers what Google records about the sign-in. On the application form, Fill in with Google only copies your name and email into the form on your phone; nothing is sent to us until you press Send my application.",
   ],
   [
     "Answers not yet sent",
-    "While you fill in the first step of the application, your answers are kept on your own phone, in this browser only, so that opening another page or losing signal does not wipe them. They are removed from the phone once the form is saved with us, and Start again clears them at any time.",
+    "While you fill in the first page of the application, your answers are kept on your own phone, in this browser only, so that opening another page or losing signal does not wipe them. They are removed from the phone once the form is saved with us, and Start again clears them at any time.",
   ],
   [
     "Parents of children at the school",

@@ -3,6 +3,8 @@
 // Disabled unless NEXT_PUBLIC_ADMISSIONS_API is set at build time: the pages then
 // fall back to phone and WhatsApp, so publishing without the backend is safe.
 
+import type { FieldKey } from "./admissionDetails";
+
 export const ADMISSIONS_API = (process.env.NEXT_PUBLIC_ADMISSIONS_API || "").replace(/\/$/, "");
 export const admissionsOnline = ADMISSIONS_API !== "";
 
@@ -21,10 +23,11 @@ export const DOC_KINDS = [
   { kind: "previous_school", label: "Last report card or transfer certificate", hint: "Only if your child has been to school before." },
 ] as const;
 
+/** While the application is at one of these stages, the family can still add details and documents. */
+export const DETAILS_OPEN = ["submitted", "in_review", "visit_booked", "offered", "waitlisted"];
+
 export type Details = Partial<Record<
-  | "child_gender" | "father_name" | "father_phone" | "father_occupation"
-  | "mother_name" | "mother_phone" | "mother_occupation" | "email" | "address"
-  | "previous_school" | "previous_class" | "sibling_at_school" | "medical_notes" | "heard_from",
+  FieldKey | "email" | "terms" | "terms_at",
   string
 >>;
 
@@ -345,7 +348,7 @@ export function ageGuidance(dob: string, cls: string): { text: string; mismatch:
 export const STATUS_LABELS: Record<string, { label: string; body: string }> = {
   started: {
     label: "Not sent yet",
-    body: "This application was started but not sent. Open it on the phone you began on and press Send.",
+    body: "This application was started but not sent. Open it and press Send my application.",
   },
   submitted: {
     label: "Received",
